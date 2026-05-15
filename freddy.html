@@ -1,0 +1,2181 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="FREDDY" />
+<meta name="theme-color" content="#fafaf9" />
+<title>FREDDY</title>
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIj48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzFjMTkxNyIvPjx0ZXh0IHg9IjEwMCIgeT0iMTI1IiBmb250LWZhbWlseT0iQXJjaGl2bywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSI0MiIgZm9udC13ZWlnaHQ9IjkwMCIgbGV0dGVyLXNwYWNpbmc9IjUiIGZpbGw9IiNmYWZhZjkiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkZSRURFWTwvdGV4dD48L3N2Zz4=" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Noto+Sans+TC:wght@300;400;500;600;700;900&family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #fafaf9; color: #1c1917; font-family: 'Plus Jakarta Sans', 'Noto Sans TC', -apple-system, sans-serif; min-height: 100vh; -webkit-font-smoothing: antialiased; }
+  button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+  input, select, textarea { font-family: inherit; }
+
+  .display-font { font-weight: 700; letter-spacing: -0.02em; }
+  .heading-font { font-weight: 600; letter-spacing: -0.015em; }
+  .number-font { font-family: 'Archivo', 'Plus Jakarta Sans', sans-serif; font-weight: 700; letter-spacing: -0.03em; }
+  .brand-font { font-family: 'Archivo', sans-serif; font-weight: 800; letter-spacing: 0.22em; }
+  .label-font { font-family: 'Archivo', sans-serif; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; }
+  .tabular-nums { font-variant-numeric: tabular-nums; }
+
+  .app { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+  .header { border-bottom: 1px solid #e7e5e4; background: rgba(255,255,255,0.85); backdrop-filter: blur(8px); position: sticky; top: 0; z-index: 30; padding-top: env(safe-area-inset-top); }
+  .header-inner { max-width: 1024px; margin: 0 auto; padding: 18px 16px; position: relative; display: flex; align-items: center; justify-content: center; }
+  .header-title { text-align: center; }
+  .header-title h1 { font-size: 28px; }
+  .header-subtitle { font-size: 10px; color: #a8a29e; margin-top: 6px; }
+  .header-btn-left, .header-btn-right { position: absolute; top: 50%; transform: translateY(-50%); }
+  .header-btn-left { left: 16px; }
+  .header-btn-right { right: 16px; }
+  .main { max-width: 1024px; width: 100%; margin: 0 auto; padding: 32px 16px 80px; flex: 1; padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
+  @media (min-width: 640px) {
+    .header-inner { padding: 20px 24px; }
+    .header-btn-left { left: 24px; }
+    .header-btn-right { right: 24px; }
+    .main { padding: 48px 24px 96px; }
+    .header-title h1 { font-size: 32px; }
+  }
+  .footer { text-align: center; padding: 24px 16px; padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
+  .footer-text { font-size: 10px; color: #a8a29e; }
+
+  .card { background: #ffffff; border: 1px solid #e7e5e4; transition: all 0.2s ease; }
+  .card-hover { cursor: pointer; }
+  .card-hover:hover { border-color: #d6d3d1; box-shadow: 0 1px 2px rgba(0,0,0,0.04), 0 4px 12px rgba(0,0,0,0.04); transform: translateY(-1px); }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 16px; border-radius: 8px; font-size: 14px; font-weight: 600; transition: all 0.18s ease; cursor: pointer; user-select: none; }
+  .btn-primary { background: #1c1917; color: #ffffff; }
+  .btn-primary:hover { background: #292524; transform: translateY(-1px); }
+  .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; transform: none; background: #a8a29e; }
+  .btn-secondary { background: #ffffff; color: #1c1917; border: 1px solid #d6d3d1; font-weight: 500; }
+  .btn-secondary:hover { background: #f5f5f4; border-color: #a8a29e; }
+  .btn-ghost { color: #57534e; font-weight: 500; padding: 10px 16px; }
+  .btn-ghost:hover { color: #1c1917; }
+  .btn-danger { background: #dc2626; color: white; }
+  .btn-danger:hover { background: #b91c1c; }
+  .btn-large { padding: 16px 24px; font-size: 16px; width: 100%; }
+  .btn-icon { padding: 8px; }
+  .btn-blue { background: #1d4ed8; color: white; }
+  .btn-blue:hover { background: #1e40af; }
+  .btn-amber { background: #b45309; color: white; }
+  .btn-amber:hover { background: #92400e; }
+
+  input[type="text"], input[type="number"], input[type="time"], input[type="datetime-local"], input[type="search"], textarea, select {
+    background: #ffffff; border: 1px solid #d6d3d1; color: #1c1917;
+    padding: 12px 16px; border-radius: 8px; font-size: 16px; width: 100%;
+    transition: border-color 0.15s ease;
+  }
+  input:focus, textarea:focus, select:focus { outline: none; border-color: #1c1917; }
+  input::placeholder { color: #a8a29e; }
+
+  .pill { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; font-size: 10px; font-weight: 600; letter-spacing: 0.05em; }
+  .pill-green { background: #d1fae5; color: #065f46; }
+  .pill-amber { background: #fef3c7; color: #92400e; }
+  .pill-stone { background: #f5f5f4; color: #57534e; }
+  .pill-blue { background: #dbeafe; color: #1e40af; }
+  .pill-red { background: #fee2e2; color: #991b1b; }
+
+  .divider { background: linear-gradient(90deg, transparent, #e7e5e4 30%, #e7e5e4 70%, transparent); height: 1px; margin: 24px 0; }
+
+  .tabs { display: flex; gap: 4px; padding: 4px; background: #f5f5f4; border-radius: 8px; }
+  .tab { flex: 1; padding: 8px 12px; border-radius: 6px; font-size: 13px; font-weight: 600; transition: all 0.18s ease; color: #78716c; display: flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap; }
+  .tab.active { background: white; color: #1c1917; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+  .tabs-front { max-width: 360px; margin: 0 auto 32px; }
+
+  .toast { position: fixed; top: calc(16px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); z-index: 50; padding: 10px 20px; border-radius: 999px; font-size: 14px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); animation: slideUp 0.32s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .toast-success { background: #1c1917; color: white; }
+  .toast-error { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+
+  .modal-overlay { position: fixed; inset: 0; z-index: 40; display: flex; align-items: flex-end; justify-content: center; background: rgba(0,0,0,0.4); backdrop-filter: blur(4px); animation: fadeIn 0.2s ease; padding: 0; }
+  @media (min-width: 640px) { .modal-overlay { align-items: center; padding: 16px; } }
+  .modal { background: white; border-radius: 16px 16px 0 0; width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto; box-shadow: 0 20px 60px rgba(0,0,0,0.15); animation: scaleIn 0.22s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  @media (min-width: 640px) { .modal { border-radius: 16px; } }
+  .modal-wide { max-width: 560px; }
+  .modal-header { display: flex; align-items: center; justify-content: space-between; padding: 20px; border-bottom: 1px solid #f5f5f4; position: sticky; top: 0; background: white; z-index: 1; }
+  .modal-title { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+  .modal-body { padding: 20px; }
+
+  @keyframes slideUp { from { transform: translateY(8px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes scaleIn { from { transform: scale(0.96); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .anim-slide { animation: slideUp 0.32s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .anim-fade { animation: fadeIn 0.25s ease; }
+  .anim-scale { animation: scaleIn 0.22s cubic-bezier(0.2, 0.8, 0.2, 1); }
+
+  .flex { display: flex; }
+  .flex-col { flex-direction: column; }
+  .items-center { align-items: center; }
+  .items-baseline { align-items: baseline; }
+  .justify-between { justify-content: space-between; }
+  .justify-center { justify-content: center; }
+  .justify-end { justify-content: flex-end; }
+  .gap-1 { gap: 4px; } .gap-2 { gap: 8px; } .gap-3 { gap: 12px; } .gap-4 { gap: 16px; } .gap-5 { gap: 20px; } .gap-6 { gap: 24px; }
+  .grid { display: grid; }
+  .grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
+  .grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
+  .grid-cols-4 { grid-template-columns: repeat(4, 1fr); }
+  .text-center { text-align: center; }
+  .text-right { text-align: right; }
+  .min-w-0 { min-width: 0; }
+  .flex-1 { flex: 1; }
+  .flex-shrink-0 { flex-shrink: 0; }
+  .flex-wrap { flex-wrap: wrap; }
+  .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .w-full { width: 100%; }
+  .relative { position: relative; }
+  .absolute { position: absolute; }
+  .max-w-md { max-width: 480px; }
+  .max-w-xl { max-width: 640px; }
+  .max-w-2xl { max-width: 768px; }
+  .mx-auto { margin-left: auto; margin-right: auto; }
+
+  .stat-card { background: white; border: 1px solid #e7e5e4; border-radius: 12px; padding: 16px; }
+  .stat-label { font-family: 'Archivo', sans-serif; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; font-size: 10px; color: #78716c; margin-bottom: 8px; }
+  .stat-value { font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 30px; letter-spacing: -0.03em; }
+  .stat-sub { font-size: 12px; color: #78716c; margin-left: 4px; }
+
+  .avatar { width: 36px; height: 36px; border-radius: 999px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .avatar-dark { background: #1c1917; color: white; }
+  .avatar-light { background: #f5f5f4; color: #57534e; border: 1px solid #e7e5e4; }
+  .avatar-blue { background: #1d4ed8; color: white; }
+  .avatar-amber { background: #b45309; color: white; }
+
+  .checkbox { width: 24px; height: 24px; border-radius: 6px; border: 2px solid #d6d3d1; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all 0.18s ease; }
+  .checkbox.checked { background: #1c1917; border-color: #1c1917; color: white; }
+
+  .row-circle { width: 24px; height: 24px; border-radius: 999px; border: 2px solid #d6d3d1; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all 0.18s ease; }
+  .row-circle.checked { background: #1c1917; border-color: #1c1917; color: white; }
+
+  .search-wrap { position: relative; }
+  .search-wrap svg { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: #a8a29e; pointer-events: none; }
+  .search-wrap input { padding-left: 44px; }
+
+  .chart { display: flex; align-items: flex-end; gap: 8px; height: 160px; }
+  .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .bar-num { font-size: 10px; color: #57534e; font-weight: 600; height: 16px; font-variant-numeric: tabular-nums; }
+  .bar-stack { width: 100%; flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; }
+  .bar-personal { background: #b45309; border-radius: 2px 2px 0 0; }
+  .bar-group { background: #1d4ed8; border-radius: 2px 2px 0 0; }
+  .bar-dropin { background: #d6d3d1; border-radius: 2px 2px 0 0; }
+  .bar-empty { background: #f5f5f4; border-radius: 2px; height: 3px; }
+  .bar-label { text-align: center; }
+  .bar-day { font-size: 10px; color: #78716c; font-variant-numeric: tabular-nums; }
+  .bar-weekday { font-size: 9px; color: #a8a29e; }
+
+  .preset-row { display: flex; gap: 8px; margin-bottom: 12px; }
+  .preset-btn { flex: 1; padding: 10px; border-radius: 6px; font-size: 14px; font-weight: 600; border: 1px solid #d6d3d1; background: white; color: #57534e; transition: all 0.15s ease; font-variant-numeric: tabular-nums; }
+  .preset-btn:hover { border-color: #78716c; }
+  .preset-btn.active { background: #1c1917; color: white; border-color: #1c1917; }
+
+  .paid-toggle { display: flex; gap: 8px; }
+  .paid-btn { flex: 1; padding: 10px; border-radius: 6px; font-size: 14px; font-weight: 600; border: 1px solid #d6d3d1; background: white; color: #a8a29e; display: flex; align-items: center; justify-content: center; gap: 6px; transition: all 0.15s ease; }
+  .paid-btn.active-paid { background: #d1fae5; color: #065f46; border-color: #6ee7b7; }
+  .paid-btn.active-unpaid { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+  .paid-btn.active-blue { background: #dbeafe; color: #1e40af; border-color: #93c5fd; }
+
+  .weekday-row { display: flex; gap: 6px; }
+  .weekday-btn { flex: 1; padding: 10px 4px; border-radius: 6px; font-size: 14px; font-weight: 600; border: 1px solid #d6d3d1; background: white; color: #57534e; transition: all 0.15s ease; }
+  .weekday-btn.active { background: #1d4ed8; color: white; border-color: #1d4ed8; }
+
+  .mb-1 { margin-bottom: 4px; } .mb-2 { margin-bottom: 8px; } .mb-3 { margin-bottom: 12px; } .mb-4 { margin-bottom: 16px; } .mb-5 { margin-bottom: 20px; } .mb-6 { margin-bottom: 24px; } .mb-8 { margin-bottom: 32px; }
+  .mt-1 { margin-top: 4px; } .mt-2 { margin-top: 8px; } .mt-3 { margin-top: 12px; } .mt-4 { margin-top: 16px; } .mt-5 { margin-top: 20px; } .mt-6 { margin-top: 24px; } .mt-8 { margin-top: 32px; }
+  .pt-2 { padding-top: 8px; } .pt-4 { padding-top: 16px; }
+  .p-3 { padding: 12px; } .p-4 { padding: 16px; } .p-5 { padding: 20px; } .p-6 { padding: 24px; } .p-8 { padding: 32px; } .p-10 { padding: 40px; } .p-12 { padding: 48px; }
+  .px-3 { padding-left: 12px; padding-right: 12px; } .px-4 { padding-left: 16px; padding-right: 16px; }
+  .py-2 { padding-top: 8px; padding-bottom: 8px; } .py-3 { padding-top: 12px; padding-bottom: 12px; }
+  .rounded-md { border-radius: 6px; } .rounded-lg { border-radius: 8px; } .rounded-xl { border-radius: 12px; } .rounded-2xl { border-radius: 16px; }
+
+  .text-xs { font-size: 12px; } .text-sm { font-size: 14px; } .text-base { font-size: 16px; } .text-lg { font-size: 18px; } .text-xl { font-size: 20px; } .text-2xl { font-size: 24px; } .text-3xl { font-size: 30px; } .text-4xl { font-size: 36px; } .text-5xl { font-size: 48px; }
+  .font-medium { font-weight: 500; } .font-semibold { font-weight: 600; } .font-bold { font-weight: 700; }
+  .text-stone-300 { color: #d6d3d1; } .text-stone-400 { color: #a8a29e; } .text-stone-500 { color: #78716c; } .text-stone-600 { color: #57534e; } .text-stone-700 { color: #44403c; } .text-stone-900 { color: #1c1917; }
+  .text-amber-600 { color: #d97706; } .text-amber-700 { color: #b45309; } .text-emerald-600 { color: #059669; } .text-emerald-700 { color: #047857; } .text-red-600 { color: #dc2626; } .text-red-700 { color: #b91c1c; } .text-red-900 { color: #7f1d1d; }
+  .text-blue-600 { color: #2563eb; } .text-blue-700 { color: #1d4ed8; } .text-blue-900 { color: #1e3a8a; }
+  .text-white { color: white; }
+  .italic { font-style: italic; }
+
+  .empty-state { padding: 48px 16px; text-align: center; }
+  .empty-icon { width: 48px; height: 48px; border-radius: 999px; background: #f5f5f4; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; color: #a8a29e; }
+
+  .student-row { padding: 16px 20px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #f5f5f4; transition: background 0.15s ease; cursor: pointer; }
+  .student-row:last-child { border-bottom: none; }
+  .student-row:hover { background: #fafaf9; }
+  .student-row.selected { background: #fafaf9; }
+
+  .scroll-list { max-height: 240px; overflow-y: auto; border: 1px solid #e7e5e4; border-radius: 8px; }
+  .scroll-list .student-row { padding: 12px 16px; }
+
+  .hide-mobile { display: none; }
+  @media (min-width: 640px) { .hide-mobile { display: inline; } }
+
+  .big-number { font-family: 'Archivo', sans-serif; font-weight: 700; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+
+  .file-input { position: absolute; left: -9999px; }
+
+  .backup-row { display: flex; gap: 8px; }
+  @media (min-width: 640px) { .backup-row { gap: 12px; } }
+
+  .choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .choice-card { background: white; border: 2px solid #e7e5e4; border-radius: 16px; padding: 20px; text-align: center; transition: all 0.18s ease; cursor: pointer; }
+  .choice-card.personal { border-color: #fcd34d; }
+  .choice-card.personal:hover { background: #fef3c7; transform: translateY(-2px); }
+  .choice-card.group { border-color: #93c5fd; }
+  .choice-card.group:hover { background: #dbeafe; transform: translateY(-2px); }
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+// ============ State ============
+const state = {
+  mode: 'front',
+  view: 'main',
+  frontTab: 'member',
+  adminTab: 'members',
+  students: [],
+  dropins: [],
+  groups: [],
+  selectedStudentId: null,
+  selectedGroupId: null,
+  selectedDate: null, // for group attendance day picker (yyyy-mm-dd)
+  query: '',
+  loading: true,
+  toast: null,
+  modal: null,
+  isFullscreen: false,
+  successScreen: null,
+};
+
+// ============ IndexedDB ============
+const DB_NAME = 'freddy-db';
+const DB_VERSION = 2;
+const STORES = ['students', 'dropins', 'classes', 'groups'];
+
+let db;
+
+function openDB() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open(DB_NAME, DB_VERSION);
+    req.onupgradeneeded = (e) => {
+      const d = e.target.result;
+      STORES.forEach(name => {
+        if (!d.objectStoreNames.contains(name)) {
+          d.createObjectStore(name, { keyPath: 'id' });
+        }
+      });
+    };
+    req.onsuccess = (e) => { db = e.target.result; resolve(db); };
+    req.onerror = (e) => reject(e.target.error);
+  });
+}
+
+function dbGetAll(storeName) {
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(storeName, 'readonly');
+    const req = tx.objectStore(storeName).getAll();
+    req.onsuccess = () => resolve(req.result || []);
+    req.onerror = (e) => reject(e.target.error);
+  });
+}
+function dbPut(storeName, item) {
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(storeName, 'readwrite');
+    tx.objectStore(storeName).put(item);
+    tx.oncomplete = () => resolve();
+    tx.onerror = (e) => reject(e.target.error);
+  });
+}
+function dbDelete(storeName, id) {
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(storeName, 'readwrite');
+    tx.objectStore(storeName).delete(id);
+    tx.oncomplete = () => resolve();
+    tx.onerror = (e) => reject(e.target.error);
+  });
+}
+function dbClear(storeName) {
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(storeName, 'readwrite');
+    tx.objectStore(storeName).clear();
+    tx.oncomplete = () => resolve();
+    tx.onerror = (e) => reject(e.target.error);
+  });
+}
+
+// ============ Helpers ============
+const $ = (sel) => document.querySelector(sel);
+const newId = (prefix) => `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2,7)}`;
+
+const purchaseType = (p) => p.type || 'personal';
+const checkinType = (c) => c.type || 'personal';
+
+const totalPurchased = (s, type) => s.purchases
+  .filter(p => !type || purchaseType(p) === type)
+  .reduce((sum, p) => sum + p.count, 0);
+
+const totalUsed = (s, type) => s.checkins
+  .filter(c => !type || checkinType(c) === type)
+  .length;
+
+const remaining = (s, type) => totalPurchased(s, type) - totalUsed(s, type);
+
+const totalUnpaid = (s) => s.purchases.filter(p => !p.paid).reduce((sum, p) => sum + (p.amount || 0), 0);
+
+function formatDate(ts) {
+  const d = new Date(ts);
+  return `${d.getFullYear()}/${String(d.getMonth()+1).padStart(2,'0')}/${String(d.getDate()).padStart(2,'0')} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+}
+
+function formatDateShort(ts) {
+  const d = new Date(ts);
+  return `${d.getFullYear()}/${String(d.getMonth()+1).padStart(2,'0')}/${String(d.getDate()).padStart(2,'0')}`;
+}
+
+function formatTimeOnly(ts) {
+  const d = new Date(ts);
+  return `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+}
+
+const WEEKDAY_LABELS = ['日', '一', '二', '三', '四', '五', '六'];
+const WEEKDAY_FULL = ['週日', '週一', '週二', '週三', '週四', '週五', '週六'];
+
+function isSameDay(ts1, ts2) {
+  const d1 = new Date(ts1), d2 = new Date(ts2);
+  return d1.getFullYear() === d2.getFullYear() && d1.getMonth() === d2.getMonth() && d1.getDate() === d2.getDate();
+}
+function dayKey(ts) {
+  const d = new Date(ts);
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+function dayKeyToDate(key) {
+  const [y,m,d] = key.split('-').map(Number);
+  return new Date(y, m-1, d).getTime();
+}
+
+function todayKey() {
+  return dayKey(Date.now());
+}
+
+// Find which group(s) student belongs to, and which one matches today's weekday
+function studentGroupsToday(student) {
+  const today = new Date();
+  const todayWeekday = today.getDay();
+  return state.groups
+    .filter(g => g.studentIds.includes(student.id))
+    .filter(g => g.weekday === todayWeekday);
+}
+
+function studentAllGroups(student) {
+  return state.groups.filter(g => g.studentIds.includes(student.id));
+}
+
+function showToast(message, type = 'success') {
+  state.toast = { message, type };
+  // Avoid full re-render which would clear input fields.
+  // Just inject/update the toast element directly.
+  let toastEl = document.querySelector('.toast');
+  if (!toastEl) {
+    toastEl = document.createElement('div');
+    document.body.appendChild(toastEl);
+  }
+  toastEl.className = `toast toast-${type}`;
+  toastEl.textContent = message;
+  clearTimeout(showToast._timer);
+  showToast._timer = setTimeout(() => {
+    state.toast = null;
+    if (toastEl && toastEl.parentNode) toastEl.parentNode.removeChild(toastEl);
+  }, 2400);
+}
+
+// ============ Icons ============
+const icons = {
+  userPlus: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>',
+  plus: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>',
+  check: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+  checkBig: '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+  history: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v5h5"/><path d="M3.05 13A9 9 0 1 0 6 5.3L3 8"/><line x1="12" y1="7" x2="12" y2="12"/><line x1="12" y1="12" x2="15" y2="13"/></svg>',
+  trash: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-2 14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L5 6"/></svg>',
+  x: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
+  chevron: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>',
+  search: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>',
+  searchSmall: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>',
+  users: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+  zap: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+  bar: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>',
+  user: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
+  group: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+  lock: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+  arrowLeft: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>',
+  maximize: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>',
+  minimize: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg>',
+  calendar: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
+  checkCircle: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>',
+  circle: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/></svg>',
+  download: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>',
+  upload: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>',
+  settings: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
+  clock: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+  alert: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>',
+};
+
+// ============ Render ============
+function render() {
+  const root = $('#app');
+  root.innerHTML = template();
+  attachEvents();
+}
+
+function template() {
+  return `
+    <div class="app">
+      ${state.toast ? `<div class="toast toast-${state.toast.type}">${state.toast.message}</div>` : ''}
+      ${headerTpl()}
+      <main class="main">
+        ${state.loading ? loadingTpl() : (state.mode === 'front' ? frontTpl() : adminTpl())}
+      </main>
+      <footer class="footer">
+        <div class="footer-text">FREDDY · LOCAL OFFLINE</div>
+      </footer>
+      ${state.modal ? modalTpl() : ''}
+    </div>
+  `;
+}
+
+function headerTpl() {
+  const fsLabel = state.isFullscreen ? '退出' : '全螢幕';
+  const fsIcon = state.isFullscreen ? icons.minimize : icons.maximize;
+  return `
+    <header class="header">
+      <div class="header-inner">
+        <button class="btn btn-secondary header-btn-left" data-action="toggle-fullscreen">
+          ${fsIcon}<span class="hide-mobile">${fsLabel}</span>
+        </button>
+        <div class="header-title">
+          <h1 class="brand-font">FREDDY</h1>
+          <div class="header-subtitle label-font">${state.mode === 'front' ? 'STUDENT PORTAL' : 'ADMIN CONSOLE'}</div>
+        </div>
+        <button class="btn btn-secondary header-btn-right" data-action="toggle-mode">
+          ${state.mode === 'front' ? `${icons.lock}<span class="hide-mobile">後台</span>` : `${icons.arrowLeft}<span class="hide-mobile">返回前台</span>`}
+        </button>
+      </div>
+    </header>
+  `;
+}
+
+function loadingTpl() {
+  return `<div class="empty-state"><div class="text-stone-400 label-font text-xs">LOADING…</div></div>`;
+}
+
+// ============ FRONT ============
+function frontTpl() {
+  if (state.successScreen) return successScreenTpl();
+  return `
+    <div class="anim-fade max-w-xl mx-auto">
+      <div class="tabs tabs-front">
+        <button class="tab ${state.frontTab === 'member' ? 'active' : ''}" data-action="front-tab" data-tab="member">${icons.users}學生簽到</button>
+        <button class="tab ${state.frontTab === 'dropin' ? 'active' : ''}" data-action="front-tab" data-tab="dropin">${icons.zap}單次簽到</button>
+      </div>
+      ${state.frontTab === 'member' ? memberFrontTpl() : dropinFrontTpl()}
+    </div>
+  `;
+}
+
+function successScreenTpl() {
+  const s = state.successScreen;
+  if (s.type === 'member') {
+    const isGroup = s.checkinType === 'group';
+    return `
+      <div class="anim-fade max-w-md mx-auto text-center" style="padding-top: 32px;">
+        <div class="avatar ${isGroup ? 'avatar-blue' : 'avatar-amber'} anim-scale" style="width:64px; height:64px; margin: 0 auto 24px;">${icons.checkBig}</div>
+        <div class="display-font text-4xl mb-2">簽到成功</div>
+        <div class="text-stone-600 mb-2">${escapeHtml(s.name)}</div>
+        ${s.groupName ? `<div class="text-xs text-stone-500 mb-8">${escapeHtml(s.groupName)}</div>` : `<div class="text-xs text-stone-500 mb-8">${isGroup ? '團體課' : '個人課'}</div>`}
+        <div class="card rounded-2xl p-8">
+          <div class="label-font text-xs text-stone-500 mb-3">${isGroup ? '團體課剩餘' : '個人課剩餘'}</div>
+          <div class="big-number ${isGroup ? 'text-blue-700' : 'text-amber-700'}" style="font-size: 96px;">${s.remaining}</div>
+        </div>
+        <button class="btn btn-ghost mt-8" data-action="close-success">返回 →</button>
+      </div>
+    `;
+  }
+  return `
+    <div class="anim-fade max-w-md mx-auto text-center" style="padding-top: 32px;">
+      <div class="avatar avatar-dark anim-scale" style="width:64px; height:64px; margin: 0 auto 24px;">${icons.checkBig}</div>
+      <div class="display-font text-4xl mb-2">簽到成功</div>
+      <div class="text-stone-600 mb-8">${escapeHtml(s.name)}</div>
+      <button class="btn btn-ghost" data-action="close-success">返回 →</button>
+    </div>
+  `;
+}
+
+function memberFrontTpl() {
+  const selected = state.students.find(s => s.id === state.selectedStudentId);
+  if (selected) {
+    return memberCheckinChoiceTpl(selected);
+  }
+
+  const matches = state.query.trim()
+    ? state.students.filter(s => s.name.toLowerCase().includes(state.query.trim().toLowerCase()))
+    : [];
+
+  return `
+    <div class="anim-slide pt-4">
+      <div class="text-center mb-8">
+        <div class="display-font text-5xl">輸入姓名簽到</div>
+      </div>
+      <div class="search-wrap mb-3">
+        ${icons.search}
+        <input type="text" id="front-search" value="${escapeHtml(state.query)}" autocomplete="off" />
+      </div>
+      ${state.query.trim() ? (matches.length === 0
+        ? `<div class="text-center text-sm text-stone-500" style="padding:32px;">找不到「${escapeHtml(state.query)}」，請確認姓名或使用單次簽到</div>`
+        : `<div class="flex flex-col gap-2 mt-3">${matches.map(s => {
+            const rP = remaining(s, 'personal');
+            const rG = remaining(s, 'group');
+            return `
+              <button class="card card-hover rounded-lg p-4 anim-slide flex items-center justify-between" data-action="select-student" data-id="${s.id}" style="text-align:left;">
+                <div>
+                  <div class="heading-font text-xl">${escapeHtml(s.name)}</div>
+                  <div class="text-xs text-stone-500 tabular-nums mt-1 flex items-center gap-2 flex-wrap">
+                    ${rP > 0 ? `<span class="pill pill-amber">個人 ${rP}</span>` : ''}
+                    ${rG > 0 ? `<span class="pill pill-blue">團體 ${rG}</span>` : ''}
+                    ${rP === 0 && rG === 0 ? '<span class="pill pill-stone">無剩餘堂數</span>' : ''}
+                  </div>
+                </div>
+                ${icons.chevron}
+              </button>`;
+          }).join('')}</div>`
+      ) : ''}
+    </div>
+  `;
+}
+
+function memberCheckinChoiceTpl(student) {
+  const rP = remaining(student, 'personal');
+  const rG = remaining(student, 'group');
+  const todayGroups = studentGroupsToday(student);
+  const allGroups = studentAllGroups(student);
+
+  // Determine availability
+  const hasPersonal = rP > 0;
+  const hasGroup = rG > 0;
+  const hasAny = hasPersonal || hasGroup;
+
+  let groupHint = '';
+  if (hasGroup) {
+    if (todayGroups.length === 1) {
+      groupHint = `<div class="text-xs text-blue-700 mt-1">今天 ${WEEKDAY_FULL[todayGroups[0].weekday]} ${todayGroups[0].time} · ${escapeHtml(todayGroups[0].name)}</div>`;
+    } else if (todayGroups.length > 1) {
+      groupHint = `<div class="text-xs text-blue-700 mt-1">今天有 ${todayGroups.length} 個團要上</div>`;
+    } else if (allGroups.length > 0) {
+      const days = allGroups.map(g => WEEKDAY_FULL[g.weekday]).join('、');
+      groupHint = `<div class="text-xs text-stone-500 mt-1">今天不在團課日（${escapeHtml(days)}）</div>`;
+    } else {
+      groupHint = `<div class="text-xs text-stone-500 mt-1">尚未加入任何團</div>`;
+    }
+  }
+
+  return `
+    <div class="anim-slide text-center pt-4">
+      <button class="btn btn-ghost mb-6" data-action="back-search">← 重新搜尋</button>
+      <div class="card rounded-2xl p-6">
+        <div class="display-font text-4xl mb-1">${escapeHtml(student.name)}</div>
+        <div class="text-xs text-stone-500 mb-6">歡迎回來</div>
+
+        ${!hasAny ? `
+          <div class="rounded-lg p-4 text-sm" style="background:#f5f5f4; color:#57534e;">
+            堂數已用完，請聯繫老師購課
+          </div>
+        ` : `
+          <div class="text-sm text-stone-600 mb-4">請選擇本次簽到的課程類型</div>
+          <div class="choice-grid">
+            ${hasPersonal ? `
+              <button class="choice-card personal" data-action="checkin-personal">
+                <div class="big-number text-amber-700 mb-1" style="font-size:48px;">${rP}</div>
+                <div class="label-font text-xs text-amber-700 mb-2">個人課剩餘</div>
+                <div class="font-semibold text-stone-900 text-base">個人課簽到</div>
+              </button>
+            ` : `
+              <div class="choice-card" style="opacity:0.4; cursor:not-allowed;">
+                <div class="big-number text-stone-300 mb-1" style="font-size:48px;">0</div>
+                <div class="label-font text-xs text-stone-400 mb-2">個人課</div>
+                <div class="font-semibold text-stone-400 text-base">已用完</div>
+              </div>
+            `}
+            ${hasGroup ? `
+              <button class="choice-card group" data-action="checkin-group">
+                <div class="big-number text-blue-700 mb-1" style="font-size:48px;">${rG}</div>
+                <div class="label-font text-xs text-blue-700 mb-2">團體課剩餘</div>
+                <div class="font-semibold text-stone-900 text-base">團體課簽到</div>
+                ${groupHint}
+              </button>
+            ` : `
+              <div class="choice-card" style="opacity:0.4; cursor:not-allowed;">
+                <div class="big-number text-stone-300 mb-1" style="font-size:48px;">0</div>
+                <div class="label-font text-xs text-stone-400 mb-2">團體課</div>
+                <div class="font-semibold text-stone-400 text-base">已用完</div>
+              </div>
+            `}
+          </div>
+        `}
+      </div>
+    </div>
+  `;
+}
+
+function dropinFrontTpl() {
+  return `
+    <div class="anim-slide pt-4">
+      <div class="text-center mb-8">
+        <div class="display-font text-5xl">單次簽到</div>
+      </div>
+      <div class="card rounded-2xl p-8">
+        <label class="label-font text-xs text-stone-500 mb-2" style="display:block;">您的姓名</label>
+        <input type="text" id="dropin-input" autocomplete="off" />
+        <button class="btn btn-primary btn-large mt-4" data-action="confirm-dropin">${icons.check}簽到</button>
+      </div>
+    </div>
+  `;
+}
+
+// ============ ADMIN ============
+function adminTpl() {
+  if (state.view === 'studentDetail') return studentDetailTpl();
+  if (state.view === 'studentHistory') return studentHistoryTpl();
+  if (state.view === 'groupDetail') return groupDetailTpl();
+
+  return `
+    <div class="anim-fade">
+      <div class="tabs mb-8" style="overflow-x:auto; max-width:100%;">
+        <button class="tab ${state.adminTab === 'members' ? 'active' : ''}" data-action="admin-tab" data-tab="members">${icons.users}會員</button>
+        <button class="tab ${state.adminTab === 'groups' ? 'active' : ''}" data-action="admin-tab" data-tab="groups">${icons.group}團</button>
+        <button class="tab ${state.adminTab === 'dropins' ? 'active' : ''}" data-action="admin-tab" data-tab="dropins">${icons.zap}單次</button>
+        <button class="tab ${state.adminTab === 'stats' ? 'active' : ''}" data-action="admin-tab" data-tab="stats">${icons.bar}統計</button>
+        <button class="tab ${state.adminTab === 'backup' ? 'active' : ''}" data-action="admin-tab" data-tab="backup">${icons.settings}備份</button>
+      </div>
+      ${state.adminTab === 'members' ? membersTabTpl() : ''}
+      ${state.adminTab === 'groups' ? groupsTabTpl() : ''}
+      ${state.adminTab === 'dropins' ? dropinsTabTpl() : ''}
+      ${state.adminTab === 'stats' ? statsTabTpl() : ''}
+      ${state.adminTab === 'backup' ? backupTabTpl() : ''}
+    </div>
+  `;
+}
+
+// ===== Members =====
+function membersTabTpl() {
+  if (state.students.length === 0) {
+    return `
+      <div class="flex items-center justify-between mb-5">
+        <div class="text-sm text-stone-500">尚無會員</div>
+        <button class="btn btn-primary" data-action="open-modal" data-modal="add-student">${icons.userPlus}新增學員</button>
+      </div>
+      <div class="card rounded-2xl empty-state">
+        <div class="empty-icon">${icons.users}</div>
+        <div class="display-font text-xl mb-2">還沒有會員</div>
+        <p class="text-sm text-stone-500 mb-5">新增第一位會員開始記錄</p>
+        <button class="btn btn-primary" data-action="open-modal" data-modal="add-student">${icons.userPlus}新增學員</button>
+      </div>
+    `;
+  }
+
+  return `
+    <div class="flex items-center justify-between mb-5">
+      <div class="text-sm text-stone-500">共 ${state.students.length} 位會員</div>
+      <button class="btn btn-primary" data-action="open-modal" data-modal="add-student">${icons.userPlus}新增學員</button>
+    </div>
+    <div class="flex flex-col gap-3">
+      ${state.students.map((s, i) => {
+        const rP = remaining(s, 'personal');
+        const rG = remaining(s, 'group');
+        const unpaid = totalUnpaid(s);
+        const groups = studentAllGroups(s);
+        return `
+          <button class="card card-hover rounded-lg p-5 anim-slide" data-action="open-student" data-id="${s.id}" style="text-align:left; animation-delay:${Math.min(i*40,240)}ms;">
+            <div class="flex items-center justify-between gap-3">
+              <div class="min-w-0 flex-1">
+                <div class="heading-font text-2xl mb-2 truncate">${escapeHtml(s.name)}</div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  ${groups.length > 0 ? groups.map(g => `<span class="pill pill-blue">${escapeHtml(g.name)}</span>`).join('') : ''}
+                  ${unpaid > 0 ? `<span class="pill pill-amber">未繳 $${unpaid.toLocaleString()}</span>` : ''}
+                </div>
+              </div>
+              <div class="flex items-center gap-4 flex-shrink-0">
+                <div class="text-right">
+                  <div class="big-number ${rP <= 0 ? 'text-stone-300' : 'text-amber-700'}" style="font-size:28px;">${rP}</div>
+                  <div class="label-font text-stone-500" style="font-size:9px; margin-top:2px;">個人</div>
+                </div>
+                <div style="width:1px; background:#e7e5e4; align-self:stretch;"></div>
+                <div class="text-right">
+                  <div class="big-number ${rG <= 0 ? 'text-stone-300' : 'text-blue-700'}" style="font-size:28px;">${rG}</div>
+                  <div class="label-font text-stone-500" style="font-size:9px; margin-top:2px;">團體</div>
+                </div>
+                ${icons.chevron}
+              </div>
+            </div>
+          </button>
+        `;
+      }).join('')}
+    </div>
+  `;
+}
+
+function studentDetailTpl() {
+  const s = state.students.find(x => x.id === state.selectedStudentId);
+  if (!s) return '';
+  const rP = remaining(s, 'personal');
+  const rG = remaining(s, 'group');
+  const unpaid = totalUnpaid(s);
+  const sortedPurchases = [...s.purchases].sort((a,b) => b.at - a.at);
+  const recentCheckins = [...s.checkins].sort((a,b) => b.at - a.at).slice(0, 5);
+  const myGroups = studentAllGroups(s);
+
+  return `
+    <div class="anim-fade max-w-2xl mx-auto">
+      <button class="btn btn-ghost mb-5" data-action="back-admin">← 返回名單</button>
+      <div class="card rounded-2xl p-8 mb-4">
+        <div class="display-font text-4xl mb-1">${escapeHtml(s.name)}</div>
+        <div class="text-xs text-stone-500 mb-6">建立於 ${formatDate(s.createdAt)}</div>
+
+        ${myGroups.length > 0 ? `
+          <div class="mb-6">
+            <div class="label-font text-xs text-stone-500 mb-2">所屬團</div>
+            <div class="flex gap-2 flex-wrap">
+              ${myGroups.map(g => `<span class="pill pill-blue">${escapeHtml(g.name)} · ${WEEKDAY_FULL[g.weekday]} ${g.time}</span>`).join('')}
+            </div>
+          </div>
+        ` : ''}
+
+        <div class="grid grid-cols-2 gap-4 mb-6">
+          <div class="rounded-xl p-5" style="background:#fef3c7; border:1px solid #fcd34d;">
+            <div class="label-font text-xs text-amber-700 mb-2">個人課剩餘</div>
+            <div class="big-number ${rP <= 0 ? 'text-stone-400' : 'text-amber-700'}" style="font-size:48px;">${rP}</div>
+            <div class="text-xs text-amber-700 tabular-nums mt-2">購入 ${totalPurchased(s, 'personal')} · 上 ${totalUsed(s, 'personal')}</div>
+          </div>
+          <div class="rounded-xl p-5" style="background:#dbeafe; border:1px solid #93c5fd;">
+            <div class="label-font text-xs text-blue-700 mb-2">團體課剩餘</div>
+            <div class="big-number ${rG <= 0 ? 'text-stone-400' : 'text-blue-700'}" style="font-size:48px;">${rG}</div>
+            <div class="text-xs text-blue-700 tabular-nums mt-2">購入 ${totalPurchased(s, 'group')} · 上 ${totalUsed(s, 'group')}</div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <div class="big-number" style="font-size:22px;">${totalUsed(s)}</div>
+            <div class="label-font text-stone-500" style="font-size:10px; margin-top:4px;">總上課次</div>
+          </div>
+          <div>
+            <div class="big-number ${unpaid > 0 ? 'text-amber-600' : ''}" style="font-size:22px;">$${unpaid.toLocaleString()}</div>
+            <div class="label-font text-stone-500" style="font-size:10px; margin-top:4px;">未繳金額</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3 mb-6">
+        <button class="btn btn-primary" style="padding:14px;" data-action="open-modal" data-modal="add-purchase">${icons.plus}新增購課</button>
+        <button class="btn btn-secondary" style="padding:14px;" data-action="show-history">${icons.history}完整紀錄</button>
+      </div>
+
+      ${recentCheckins.length > 0 ? `
+      <div class="mb-6">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="heading-font text-lg">最近簽到</h3>
+          <button class="text-xs text-stone-500" data-action="show-history">查看全部 →</button>
+        </div>
+        <div class="flex flex-col gap-2">
+          ${recentCheckins.map(c => {
+            const t = checkinType(c);
+            const grp = c.groupId ? state.groups.find(x => x.id === c.groupId) : null;
+            return `
+              <div class="card rounded-lg p-3 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0 flex-1">
+                  <div class="avatar ${t === 'group' ? 'avatar-blue' : 'avatar-amber'}" style="width:32px; height:32px;">${icons.check}</div>
+                  <div class="min-w-0 flex-1">
+                    <div class="text-sm font-semibold flex items-center gap-2 flex-wrap">
+                      ${t === 'group' ? '團體課' : '個人課'}
+                      ${grp ? `<span class="pill pill-blue">${escapeHtml(grp.name)}</span>` : ''}
+                      ${c.source === 'self' ? '<span class="pill pill-stone">前台簽到</span>' : ''}
+                    </div>
+                    <div class="text-xs text-stone-500 tabular-nums">${formatDate(c.at)}</div>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+      ` : ''}
+
+      <div class="mb-6">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="heading-font text-lg">購課紀錄</h3>
+          <span class="label-font text-xs text-stone-500">${sortedPurchases.length} 筆</span>
+        </div>
+        ${sortedPurchases.length === 0
+          ? `<div class="card rounded-lg empty-state text-stone-500 text-sm" style="padding:32px;">尚無購課紀錄</div>`
+          : `<div class="flex flex-col gap-2">${sortedPurchases.map(p => {
+            const t = purchaseType(p);
+            return `
+              <div class="card rounded-lg p-4 flex items-center justify-between gap-3">
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="heading-font">購入 ${p.count} 堂</span>
+                    <span class="pill ${t === 'group' ? 'pill-blue' : 'pill-amber'}">${t === 'group' ? '團體' : '個人'}</span>
+                    ${p.amount > 0 ? `<span class="text-sm text-stone-600 tabular-nums">· $${p.amount.toLocaleString()}</span>` : ''}
+                    ${p.amount > 0 ? (p.paid ? `<span class="pill pill-green">${icons.checkCircle}已繳</span>` : `<span class="pill pill-amber">${icons.circle}未繳</span>`) : ''}
+                  </div>
+                  <div class="text-xs text-stone-500 tabular-nums mt-1">${formatDate(p.at)}</div>
+                  ${p.note ? `<div class="text-sm text-stone-600 mt-1 italic">「${escapeHtml(p.note)}」</div>` : ''}
+                </div>
+                <div class="flex items-center gap-1">
+                  ${p.amount > 0 ? `<button class="btn btn-secondary" style="padding:6px 12px; font-size:12px;" data-action="toggle-paid" data-pid="${p.id}">${p.paid ? '標未繳' : '標已繳'}</button>` : ''}
+                  <button class="btn-icon text-stone-400" data-action="delete-purchase" data-pid="${p.id}" style="padding:6px;">${icons.trash}</button>
+                </div>
+              </div>
+            `;
+          }).join('')}</div>`
+        }
+      </div>
+
+      <div class="pt-4" style="border-top: 1px solid #e7e5e4; display:flex; justify-content:flex-end;">
+        <button class="text-sm text-red-700 flex items-center gap-2" data-action="delete-student">${icons.trash}刪除學員</button>
+      </div>
+    </div>
+  `;
+}
+
+function studentHistoryTpl() {
+  const s = state.students.find(x => x.id === state.selectedStudentId);
+  if (!s) return '';
+  const events = [
+    ...s.checkins.map(c => ({ ...c, eventType: 'checkin' })),
+    ...s.purchases.map(p => ({ ...p, eventType: 'purchase' })),
+  ].sort((a, b) => b.at - a.at);
+
+  const getGroupName = (gid) => {
+    const g = state.groups.find(x => x.id === gid);
+    return g ? g.name : null;
+  };
+
+  return `
+    <div class="anim-fade max-w-2xl mx-auto">
+      <button class="btn btn-ghost mb-5" data-action="back-detail">← 返回</button>
+      <div class="display-font text-3xl mb-1">完整紀錄</div>
+      <div class="text-sm text-stone-500 mb-6">${escapeHtml(s.name)} · ${events.length} 筆</div>
+      ${events.length === 0
+        ? `<div class="card rounded-lg empty-state text-stone-500 text-sm">尚無紀錄</div>`
+        : `<div class="flex flex-col gap-2">${events.map((e, i) => {
+            const t = e.eventType === 'checkin' ? checkinType(e) : purchaseType(e);
+            const typePill = `<span class="pill ${t === 'group' ? 'pill-blue' : 'pill-amber'}">${t === 'group' ? '團體' : '個人'}</span>`;
+            return `
+              <div class="card rounded-lg p-4 flex items-start justify-between gap-3 anim-slide" style="animation-delay:${Math.min(i*30,200)}ms;">
+                <div class="flex items-start gap-3 min-w-0 flex-1">
+                  <div class="avatar ${e.eventType === 'checkin' ? (t === 'group' ? 'avatar-blue' : 'avatar-amber') : 'avatar-light'}">${e.eventType === 'checkin' ? icons.check : icons.plus}</div>
+                  <div class="min-w-0 flex-1">
+                    <div class="text-sm font-semibold flex items-center gap-2 flex-wrap">
+                      ${e.eventType === 'checkin' ? '簽到上課' : `購入 ${e.count} 堂`}
+                      ${typePill}
+                      ${e.eventType === 'checkin' && e.groupId ? `<span class="pill pill-stone">${escapeHtml(getGroupName(e.groupId) || '團')}</span>` : ''}
+                      ${e.eventType === 'checkin' && e.source === 'self' && !e.groupId ? '<span class="pill pill-stone">前台簽到</span>' : ''}
+                      ${e.eventType === 'purchase' && e.amount > 0 ? (e.paid ? `<span class="pill pill-green">已繳 $${e.amount.toLocaleString()}</span>` : `<span class="pill pill-amber">未繳 $${e.amount.toLocaleString()}</span>`) : ''}
+                    </div>
+                    <div class="text-xs text-stone-500 tabular-nums mt-1">${formatDate(e.at)}</div>
+                    ${e.note ? `<div class="text-sm text-stone-600 mt-2 italic">「${escapeHtml(e.note)}」</div>` : ''}
+                  </div>
+                </div>
+                <button class="btn-icon text-stone-400" data-action="${e.eventType === 'checkin' ? 'delete-checkin' : 'delete-purchase'}" data-pid="${e.id}">${icons.trash}</button>
+              </div>
+            `;
+          }).join('')}</div>`
+      }
+    </div>
+  `;
+}
+
+// ===== Groups =====
+function groupsTabTpl() {
+  if (state.groups.length === 0) {
+    return `
+      <div class="flex items-center justify-between mb-5">
+        <div class="text-sm text-stone-500">尚無團</div>
+        <button class="btn btn-primary" data-action="open-modal" data-modal="add-group">${icons.plus}建立新團</button>
+      </div>
+      <div class="card rounded-2xl empty-state">
+        <div class="empty-icon">${icons.group}</div>
+        <div class="display-font text-xl mb-2">還沒有團</div>
+        <p class="text-sm text-stone-500 mb-5">建立團（例：週一晨間班）並把固定學員加入，學生簽到時自動歸到當天的團</p>
+        <button class="btn btn-primary" data-action="open-modal" data-modal="add-group">${icons.plus}建立新團</button>
+      </div>
+    `;
+  }
+
+  // Sort by weekday then time
+  const sorted = [...state.groups].sort((a,b) => {
+    if (a.weekday !== b.weekday) return a.weekday - b.weekday;
+    return (a.time || '').localeCompare(b.time || '');
+  });
+
+  return `
+    <div class="flex items-center justify-between mb-5">
+      <div class="text-sm text-stone-500">共 ${state.groups.length} 個團</div>
+      <button class="btn btn-primary" data-action="open-modal" data-modal="add-group">${icons.plus}建立新團</button>
+    </div>
+    <div class="flex flex-col gap-3">
+      ${sorted.map((g, i) => {
+        const today = new Date().getDay();
+        const isToday = g.weekday === today;
+        const todayKeyStr = todayKey();
+        const todayAttendance = (g.attendance && g.attendance[todayKeyStr]) || {};
+        const presentCount = isToday ? Object.values(todayAttendance).filter(a => a.present).length : 0;
+        const total = g.studentIds.length;
+        return `
+          <button class="card card-hover rounded-lg p-5 anim-slide" data-action="open-group" data-id="${g.id}" style="text-align:left; animation-delay:${Math.min(i*40,240)}ms;">
+            <div class="flex items-center justify-between gap-3">
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-2 mb-1 flex-wrap">
+                  <div class="heading-font text-xl truncate">${escapeHtml(g.name)}</div>
+                  ${isToday ? '<span class="pill pill-blue">今日上課</span>' : ''}
+                </div>
+                <div class="text-xs text-stone-500 flex items-center gap-2">
+                  ${icons.calendar} 每${WEEKDAY_FULL[g.weekday]} · ${g.time}
+                  <span class="text-stone-400">·</span>
+                  ${total} 位學員
+                </div>
+              </div>
+              <div class="flex items-center gap-3 flex-shrink-0">
+                ${isToday ? `
+                  <div class="text-right">
+                    <div class="big-number ${presentCount === total && total > 0 ? 'text-emerald-600' : ''}" style="font-size:24px;">
+                      <span>${presentCount}</span><span class="text-stone-300">/${total}</span>
+                    </div>
+                    <div class="label-font text-stone-500" style="font-size:9px; margin-top:2px;">今日</div>
+                  </div>
+                ` : ''}
+                ${icons.chevron}
+              </div>
+            </div>
+          </button>
+        `;
+      }).join('')}
+    </div>
+  `;
+}
+
+function groupDetailTpl() {
+  const g = state.groups.find(x => x.id === state.selectedGroupId);
+  if (!g) return '';
+  const enrolled = g.studentIds.map(id => state.students.find(s => s.id === id)).filter(Boolean);
+  const today = new Date().getDay();
+  const isClassToday = g.weekday === today;
+
+  // Determine which date to show. Default: today (if class day) or last class day.
+  const selectedKey = state.selectedDate || (isClassToday ? todayKey() : lastClassDayKey(g.weekday));
+  const dayAttendance = (g.attendance && g.attendance[selectedKey]) || {};
+  const presentCount = Object.values(dayAttendance).filter(a => a.present).length;
+  const total = enrolled.length;
+
+  // Build list of past class dates that have attendance recorded
+  const pastDates = Object.keys(g.attendance || {})
+    .filter(k => Object.values(g.attendance[k] || {}).some(a => a.present))
+    .sort((a,b) => b.localeCompare(a))
+    .slice(0, 8);
+  // Always include today if class day, and selectedKey
+  const dateOptions = new Set([...pastDates]);
+  if (isClassToday) dateOptions.add(todayKey());
+  if (selectedKey) dateOptions.add(selectedKey);
+  const sortedDates = [...dateOptions].sort((a,b) => b.localeCompare(a));
+
+  const isSelectedToday = selectedKey === todayKey();
+  const dateLabel = (key) => {
+    const ts = dayKeyToDate(key);
+    const d = new Date(ts);
+    return `${d.getMonth()+1}/${d.getDate()} ${WEEKDAY_LABELS[d.getDay()]}`;
+  };
+
+  return `
+    <div class="anim-fade max-w-2xl mx-auto">
+      <button class="btn btn-ghost mb-5" data-action="back-admin">← 返回團</button>
+      <div class="card rounded-2xl p-6 mb-4">
+        <div class="display-font text-3xl mb-1">${escapeHtml(g.name)}</div>
+        <div class="text-sm text-stone-500 mb-4 flex items-center gap-2">
+          ${icons.calendar} 每${WEEKDAY_FULL[g.weekday]} · ${g.time} · ${total} 位學員
+        </div>
+        <button class="btn btn-secondary" style="padding:8px 16px; font-size:13px;" data-action="edit-group">編輯團資訊</button>
+      </div>
+
+      <!-- Date selector -->
+      ${sortedDates.length > 0 ? `
+        <div class="mb-4">
+          <div class="label-font text-xs text-stone-500 mb-2">選擇日期</div>
+          <div class="flex gap-2 flex-wrap">
+            ${sortedDates.map(key => `
+              <button class="btn ${key === selectedKey ? 'btn-primary' : 'btn-secondary'}" style="padding:6px 12px; font-size:12px;" data-action="select-date" data-date="${key}">
+                ${dateLabel(key)}${key === todayKey() ? ' (今天)' : ''}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      ` : ''}
+
+      <div class="card rounded-2xl p-6 mb-4">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <div class="heading-font text-lg">${dateLabel(selectedKey)}${isSelectedToday ? ' · 今日' : ''}</div>
+            <div class="text-xs text-stone-500 mt-1">${isSelectedToday ? '勾選即扣團體堂數' : '查看當日出席紀錄'}</div>
+          </div>
+          <div class="text-right">
+            <div class="big-number ${presentCount === total && total > 0 ? 'text-emerald-600' : ''}" style="font-size:28px;">
+              <span>${presentCount}</span><span class="text-stone-300">/${total}</span>
+            </div>
+            <div class="label-font text-stone-500" style="font-size:9px; margin-top:2px;">出席</div>
+          </div>
+        </div>
+
+        ${enrolled.length === 0
+          ? `<div class="empty-state text-stone-500 text-sm">本團未指定學員</div>`
+          : `<div class="flex flex-col gap-2">${enrolled.map(s => {
+              const att = dayAttendance[s.id] || { present: false };
+              const r = remaining(s, 'group');
+              const cantAttend = !att.present && r <= 0 && isSelectedToday;
+              const clickable = isSelectedToday;
+              return `
+                <button class="card rounded-lg p-4 flex items-center justify-between ${clickable ? 'card-hover' : ''}" ${clickable ? `data-action="toggle-attendance" data-sid="${s.id}"` : ''} ${cantAttend ? 'disabled' : ''} style="${att.present ? 'border-color:#1d4ed8; background:#eff6ff;' : ''} ${cantAttend ? 'opacity:0.5; cursor:not-allowed;' : ''} ${!clickable && !att.present ? 'opacity:0.6;' : ''}">
+                  <div class="flex items-center gap-3">
+                    ${clickable ? `<div class="row-circle ${att.present ? 'checked' : ''}">${att.present ? icons.check : ''}</div>` : `<div class="avatar ${att.present ? 'avatar-blue' : 'avatar-light'}" style="width:24px; height:24px;">${att.present ? icons.check : ''}</div>`}
+                    <div style="text-align:left;">
+                      <div class="heading-font">${escapeHtml(s.name)}</div>
+                      <div class="text-xs text-stone-500 tabular-nums">
+                        ${att.present ? '出席 · ' : (isSelectedToday ? '' : '未到 · ')}團體剩 ${r} 堂${cantAttend ? ' · 堂數不足' : ''}
+                      </div>
+                    </div>
+                  </div>
+                  ${att.present ? '<span class="pill pill-blue">出席</span>' : (isSelectedToday ? '' : '<span class="pill pill-stone">未到</span>')}
+                </button>
+              `;
+            }).join('')}</div>`
+        }
+      </div>
+
+      <div class="pt-4" style="border-top:1px solid #e7e5e4; display:flex; justify-content:flex-end;">
+        <button class="text-sm text-red-700 flex items-center gap-2" data-action="delete-group">${icons.trash}刪除此團</button>
+      </div>
+    </div>
+  `;
+}
+
+function lastClassDayKey(weekday) {
+  const today = new Date();
+  const d = new Date(today);
+  for (let i = 0; i < 14; i++) {
+    if (d.getDay() === weekday && d.getTime() <= today.getTime()) return dayKey(d.getTime());
+    d.setDate(d.getDate() - 1);
+  }
+  return todayKey();
+}
+
+// ===== Drop-ins =====
+function dropinsTabTpl() {
+  if (state.dropins.length === 0) {
+    return `
+      <div class="flex items-center justify-between mb-5"><div class="text-sm text-stone-500">尚無單次簽到</div></div>
+      <div class="card rounded-2xl empty-state">
+        <div class="empty-icon">${icons.zap}</div>
+        <div class="display-font text-xl mb-2">還沒有單次簽到</div>
+        <p class="text-sm text-stone-500">前台單次簽到的紀錄會顯示在這裡</p>
+      </div>
+    `;
+  }
+
+  const grouped = state.dropins.reduce((acc, d) => {
+    const day = new Date(d.at).toLocaleDateString('zh-TW', { year: 'numeric', month: 'long', day: 'numeric' });
+    if (!acc[day]) acc[day] = [];
+    acc[day].push(d);
+    return acc;
+  }, {});
+
+  return `
+    <div class="flex items-center justify-between mb-5"><div class="text-sm text-stone-500">共 ${state.dropins.length} 筆</div></div>
+    <div class="flex flex-col gap-6">
+      ${Object.entries(grouped).map(([day, list]) => `
+        <div>
+          <div class="label-font text-xs text-stone-500 mb-3" style="padding-left:4px;">${day} · ${list.length} 人</div>
+          <div class="flex flex-col gap-2">
+            ${list.map((d, i) => `
+              <div class="card rounded-lg p-4 flex items-center justify-between anim-slide" style="animation-delay:${Math.min(i*30,200)}ms;">
+                <div class="flex items-center gap-3">
+                  <div class="avatar avatar-dark">${icons.check}</div>
+                  <div>
+                    <div class="font-semibold">${escapeHtml(d.name)}</div>
+                    <div class="text-xs text-stone-500 tabular-nums">${formatTimeOnly(d.at)}</div>
+                  </div>
+                </div>
+                <button class="btn-icon text-stone-400" data-action="delete-dropin" data-id="${d.id}">${icons.trash}</button>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+// ===== Stats =====
+function statsTabTpl() {
+  const totalMembers = state.students.length;
+  const totalPersonalRem = state.students.reduce((sum, s) => sum + remaining(s, 'personal'), 0);
+  const totalGroupRem = state.students.reduce((sum, s) => sum + remaining(s, 'group'), 0);
+  const totalSessionsAttended = state.students.reduce((sum, s) => sum + totalUsed(s), 0);
+  const totalPersonalUsed = state.students.reduce((sum, s) => sum + totalUsed(s, 'personal'), 0);
+  const totalGroupUsed = state.students.reduce((sum, s) => sum + totalUsed(s, 'group'), 0);
+  const totalDropins = state.dropins.length;
+  const totalUnpaidAll = state.students.reduce((sum, s) => sum + totalUnpaid(s), 0);
+  const totalRevenue = state.students.reduce((sum, s) => sum + s.purchases.reduce((a,p) => a + (p.paid ? (p.amount || 0) : 0), 0), 0);
+
+  const now = new Date();
+  const thisMonthStart = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
+  const memberCheckinsThisMonth = state.students.reduce((sum, s) => sum + s.checkins.filter(c => c.at >= thisMonthStart).length, 0);
+  const dropinsThisMonth = state.dropins.filter(d => d.at >= thisMonthStart).length;
+
+  const days = [];
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date();
+    d.setHours(0, 0, 0, 0);
+    d.setDate(d.getDate() - i);
+    const dayStart = d.getTime();
+    const dayEnd = dayStart + 86400000;
+    const personalCount = state.students.reduce((sum, s) => sum + s.checkins.filter(c => c.at >= dayStart && c.at < dayEnd && checkinType(c) === 'personal').length, 0);
+    const groupCount = state.students.reduce((sum, s) => sum + s.checkins.filter(c => c.at >= dayStart && c.at < dayEnd && checkinType(c) === 'group').length, 0);
+    const dropinCount = state.dropins.filter(x => x.at >= dayStart && x.at < dayEnd).length;
+    days.push({
+      label: `${d.getMonth()+1}/${d.getDate()}`,
+      weekday: WEEKDAY_LABELS[d.getDay()],
+      personal: personalCount, group: groupCount, dropin: dropinCount,
+      total: personalCount + groupCount + dropinCount,
+    });
+  }
+  const maxDay = Math.max(...days.map(d => d.total), 1);
+
+  return `
+    <div class="flex flex-col gap-6">
+      <div class="grid grid-cols-2 gap-3">
+        <div class="stat-card"><div class="stat-label">會員人數</div><div><span class="stat-value">${totalMembers}</span><span class="stat-sub">位</span></div></div>
+        <div class="stat-card"><div class="stat-label">本月總簽到</div><div><span class="stat-value">${memberCheckinsThisMonth + dropinsThisMonth}</span><span class="stat-sub">人次</span></div></div>
+        <div class="stat-card" style="background:#fef3c7; border-color:#fcd34d;"><div class="stat-label" style="color:#92400e;">個人課剩餘</div><div><span class="stat-value" style="color:#92400e;">${totalPersonalRem}</span><span class="stat-sub" style="color:#92400e;">堂</span></div></div>
+        <div class="stat-card" style="background:#dbeafe; border-color:#93c5fd;"><div class="stat-label" style="color:#1e40af;">團體課剩餘</div><div><span class="stat-value" style="color:#1e40af;">${totalGroupRem}</span><span class="stat-sub" style="color:#1e40af;">堂</span></div></div>
+      </div>
+
+      <div class="card rounded-2xl p-6">
+        <div class="display-font text-xl mb-1">收支總覽</div>
+        <div class="text-xs text-stone-500 mb-5">所有時間累計</div>
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <div class="big-number text-emerald-700" style="font-size:28px;">$${totalRevenue.toLocaleString()}</div>
+            <div class="label-font text-stone-500" style="font-size:10px; margin-top:4px;">已收金額</div>
+          </div>
+          <div>
+            <div class="big-number ${totalUnpaidAll > 0 ? 'text-amber-600' : 'text-stone-300'}" style="font-size:28px;">$${totalUnpaidAll.toLocaleString()}</div>
+            <div class="label-font text-stone-500" style="font-size:10px; margin-top:4px;">未繳金額</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card rounded-2xl p-6">
+        <div class="display-font text-xl mb-1">近 7 日簽到量</div>
+        <div class="text-xs text-stone-500 mb-6">個人 + 團體 + 單次</div>
+        <div class="chart">
+          ${days.map(day => `
+            <div class="bar-col">
+              <div class="bar-num">${day.total > 0 ? day.total : ''}</div>
+              <div class="bar-stack">
+                ${day.dropin > 0 ? `<div class="bar-dropin" style="height:${(day.dropin/maxDay)*100}%; min-height:3px;"></div>` : ''}
+                ${day.group > 0 ? `<div class="bar-group" style="height:${(day.group/maxDay)*100}%; min-height:3px;"></div>` : ''}
+                ${day.personal > 0 ? `<div class="bar-personal" style="height:${(day.personal/maxDay)*100}%; min-height:3px;"></div>` : ''}
+                ${day.total === 0 ? `<div class="bar-empty"></div>` : ''}
+              </div>
+              <div class="bar-label">
+                <div class="bar-day">${day.label}</div>
+                <div class="bar-weekday">${day.weekday}</div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+        <div class="flex items-center gap-4 mt-5 pt-4 text-xs text-stone-600 flex-wrap" style="border-top:1px solid #f5f5f4;">
+          <div class="flex items-center gap-2"><span style="width:12px; height:12px; background:#b45309; border-radius:2px;"></span>個人</div>
+          <div class="flex items-center gap-2"><span style="width:12px; height:12px; background:#1d4ed8; border-radius:2px;"></span>團體</div>
+          <div class="flex items-center gap-2"><span style="width:12px; height:12px; background:#d6d3d1; border-radius:2px;"></span>單次</div>
+        </div>
+      </div>
+
+      <div class="card rounded-2xl p-6">
+        <div class="display-font text-xl mb-1">課程上課明細</div>
+        <div class="text-xs text-stone-500 mb-5">所有時間累計</div>
+        <div class="grid grid-cols-3 gap-4">
+          <div><div class="big-number text-amber-700" style="font-size:24px;">${totalPersonalUsed}</div><div class="label-font text-stone-500" style="font-size:10px; margin-top:4px;">個人課</div></div>
+          <div><div class="big-number text-blue-700" style="font-size:24px;">${totalGroupUsed}</div><div class="label-font text-stone-500" style="font-size:10px; margin-top:4px;">團體課</div></div>
+          <div><div class="big-number" style="font-size:24px;">${totalDropins}</div><div class="label-font text-stone-500" style="font-size:10px; margin-top:4px;">單次簽到</div></div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// ===== Backup =====
+function backupTabTpl() {
+  return `
+    <div class="max-w-2xl mx-auto">
+      <div class="card rounded-2xl p-6 mb-4">
+        <div class="display-font text-xl mb-1">資料備份</div>
+        <div class="text-sm text-stone-500 mb-5">資料只存在這台平板上。建議每週匯出一次備份，存到雲端硬碟或 email 給自己。</div>
+        <div class="backup-row">
+          <button class="btn btn-primary flex-1" data-action="export-data">${icons.download}匯出備份</button>
+          <button class="btn btn-secondary flex-1" data-action="trigger-import">${icons.upload}匯入備份</button>
+          <input type="file" id="import-file" class="file-input" accept="application/json" />
+        </div>
+      </div>
+
+      <div class="card rounded-2xl p-6 mb-4">
+        <div class="display-font text-xl mb-1">資料統計</div>
+        <div class="text-sm text-stone-500 mb-5">目前儲存中的資料</div>
+        <div class="flex flex-col gap-2 text-sm">
+          <div class="flex items-center justify-between"><span class="text-stone-600">會員</span><span class="tabular-nums font-semibold">${state.students.length} 位</span></div>
+          <div class="flex items-center justify-between"><span class="text-stone-600">團</span><span class="tabular-nums font-semibold">${state.groups.length} 個</span></div>
+          <div class="flex items-center justify-between"><span class="text-stone-600">單次簽到</span><span class="tabular-nums font-semibold">${state.dropins.length} 筆</span></div>
+        </div>
+      </div>
+
+      <div class="card rounded-2xl p-6">
+        <div class="display-font text-xl mb-1 text-red-700">危險區</div>
+        <div class="text-sm text-stone-500 mb-5">清除所有資料無法復原，操作前請先匯出備份。</div>
+        <button class="btn btn-danger" data-action="reset-all">${icons.trash}清除所有資料</button>
+      </div>
+    </div>
+  `;
+}
+
+// ============ Modal ============
+function modalTpl() {
+  if (!state.modal) return '';
+  switch (state.modal.type) {
+    case 'add-student': return modalWrap('新增學員', addStudentFormTpl());
+    case 'add-purchase': return modalWrap('新增購課', addPurchaseFormTpl());
+    case 'add-group': return modalWrap('建立新團', addGroupFormTpl(), true);
+    case 'edit-group': return modalWrap('編輯團', addGroupFormTpl(), true);
+    case 'pick-group': return modalWrap('選擇團', pickGroupFormTpl());
+    case 'confirm-delete-student': return modalWrap('刪除學員', confirmDeleteStudentTpl());
+    case 'confirm-delete-group': return modalWrap('刪除團', confirmDeleteGroupTpl());
+    case 'confirm-delete-dropin': return modalWrap('刪除單次簽到', confirmDeleteDropinTpl());
+    case 'confirm-reset': return modalWrap('清除所有資料', confirmResetTpl());
+  }
+  return '';
+}
+
+function modalWrap(title, body, wide) {
+  return `
+    <div class="modal-overlay" data-modal-bg="1">
+      <div class="modal anim-scale ${wide ? 'modal-wide' : ''}" data-modal-content="1">
+        <div class="modal-header">
+          <h3 class="modal-title">${title}</h3>
+          <button class="btn-icon text-stone-500" data-action="close-modal">${icons.x}</button>
+        </div>
+        <div class="modal-body">${body}</div>
+      </div>
+    </div>
+  `;
+}
+
+function addStudentFormTpl() {
+  return `
+    <div class="flex flex-col gap-4">
+      <div>
+        <label class="label-font text-xs text-stone-500 mb-2" style="display:block;">學員姓名</label>
+        <input type="text" id="new-student-name" autocomplete="off" autofocus />
+      </div>
+      <div class="flex gap-3 justify-end pt-2">
+        <button class="btn btn-ghost" data-action="close-modal">取消</button>
+        <button class="btn btn-primary" data-action="submit-student">新增</button>
+      </div>
+    </div>
+  `;
+}
+
+function addPurchaseFormTpl() {
+  const data = state.modal.data || { type: 'personal', count: '10', amount: '', paid: false, note: '' };
+  const presets = [4, 8, 10, 20];
+  return `
+    <div class="flex flex-col gap-4">
+      <div>
+        <label class="label-font text-xs text-stone-500 mb-2" style="display:block;">課程類型</label>
+        <div class="paid-toggle">
+          <button class="paid-btn ${data.type === 'personal' ? 'active-unpaid' : ''}" data-action="set-purchase-type" data-val="personal">個人課</button>
+          <button class="paid-btn ${data.type === 'group' ? 'active-blue' : ''}" data-action="set-purchase-type" data-val="group">團體課</button>
+        </div>
+      </div>
+
+      <div>
+        <label class="label-font text-xs text-stone-500 mb-2" style="display:block;">購入堂數</label>
+        <div class="preset-row">
+          ${presets.map(p => `<button class="preset-btn ${data.count == String(p) ? 'active' : ''}" data-action="set-preset" data-val="${p}">${p}</button>`).join('')}
+        </div>
+        <input type="number" id="purchase-count" value="${data.count}" min="1" />
+      </div>
+
+      <div>
+        <label class="label-font text-xs text-stone-500 mb-2" style="display:block;">課費金額（選填）</label>
+        <div class="relative">
+          <span style="position:absolute; left:16px; top:50%; transform:translateY(-50%); color:#a8a29e; font-weight:600; z-index:1;">$</span>
+          <input type="number" id="purchase-amount" value="${data.amount}" min="0" style="padding-left:32px;" />
+        </div>
+      </div>
+
+      <div id="paid-toggle-wrap" style="${data.amount && parseInt(data.amount) > 0 ? '' : 'display:none;'}">
+        <div class="paid-toggle">
+          <button class="paid-btn ${!data.paid ? 'active-unpaid' : ''}" data-action="set-paid" data-val="0">${icons.circle}未繳</button>
+          <button class="paid-btn ${data.paid ? 'active-paid' : ''}" data-action="set-paid" data-val="1">${icons.checkCircle}已繳</button>
+        </div>
+      </div>
+
+      <div>
+        <label class="label-font text-xs text-stone-500 mb-2" style="display:block;">備註（選填）</label>
+        <input type="text" id="purchase-note" value="${escapeHtml(data.note)}" autocomplete="off" />
+      </div>
+
+      <div class="flex gap-3 pt-2 justify-end">
+        <button class="btn btn-ghost" data-action="close-modal">取消</button>
+        <button class="btn btn-primary" data-action="submit-purchase">確認購入</button>
+      </div>
+    </div>
+  `;
+}
+
+function addGroupFormTpl() {
+  const isEdit = state.modal.type === 'edit-group';
+  const data = state.modal.data || { name: '', weekday: 1, time: '19:00', selectedIds: [], search: '' };
+  const filtered = data.search.trim()
+    ? state.students.filter(s => s.name.toLowerCase().includes(data.search.trim().toLowerCase()))
+    : state.students;
+
+  if (state.students.length === 0 && !isEdit) {
+    return `
+      <div class="flex flex-col gap-4">
+        <p class="text-sm text-stone-700">請先新增學員，才能建立團。</p>
+        <div class="flex justify-end">
+          <button class="btn btn-secondary" data-action="close-modal">關閉</button>
+        </div>
+      </div>
+    `;
+  }
+
+  return `
+    <div class="flex flex-col gap-4">
+      <div>
+        <label class="label-font text-xs text-stone-500 mb-2" style="display:block;">團名稱</label>
+        <input type="text" id="group-name" value="${escapeHtml(data.name)}" autocomplete="off" autofocus placeholder="例：週一晨間班" />
+      </div>
+
+      <div>
+        <label class="label-font text-xs text-stone-500 mb-2" style="display:block;">每週上課日</label>
+        <div class="weekday-row">
+          ${WEEKDAY_LABELS.map((label, i) => `
+            <button class="weekday-btn ${data.weekday === i ? 'active' : ''}" data-action="set-weekday" data-val="${i}">${label}</button>
+          `).join('')}
+        </div>
+      </div>
+
+      <div>
+        <label class="label-font text-xs text-stone-500 mb-2" style="display:block;">上課時間</label>
+        <input type="time" id="group-time" value="${data.time}" />
+      </div>
+
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <label class="label-font text-xs text-stone-500">參與學員</label>
+          <span class="text-xs text-stone-500 tabular-nums">已選 ${data.selectedIds.length} / ${state.students.length}</span>
+        </div>
+        <div class="flex gap-2 mb-2">
+          <button class="btn btn-ghost text-xs" style="padding:4px 8px;" data-action="select-all-group">全選</button>
+          <button class="btn btn-ghost text-xs" style="padding:4px 8px;" data-action="clear-selected-group">清除</button>
+        </div>
+        ${state.students.length > 6 ? `
+          <div class="search-wrap mb-2">
+            ${icons.searchSmall}
+            <input type="text" id="group-search" value="${escapeHtml(data.search)}" placeholder="搜尋學員" style="padding:8px 16px 8px 36px; font-size:14px;" />
+          </div>` : ''}
+        <div class="scroll-list">
+          ${filtered.length === 0
+            ? '<div class="text-center text-sm text-stone-500" style="padding:24px;">找不到學員</div>'
+            : filtered.map(s => {
+              const checked = data.selectedIds.includes(s.id);
+              return `
+                <button class="student-row ${checked ? 'selected' : ''}" data-action="toggle-group-student" data-id="${s.id}">
+                  <div class="checkbox ${checked ? 'checked' : ''}">${checked ? icons.check : ''}</div>
+                  <span class="text-sm">${escapeHtml(s.name)}</span>
+                </button>
+              `;
+            }).join('')
+          }
+        </div>
+      </div>
+
+      <div class="flex gap-3 pt-2 justify-end">
+        <button class="btn btn-ghost" data-action="close-modal">取消</button>
+        <button class="btn btn-primary" data-action="submit-group">${isEdit ? '儲存' : '建立團'}</button>
+      </div>
+    </div>
+  `;
+}
+
+function pickGroupFormTpl() {
+  const groups = state.modal.data.groups || [];
+  return `
+    <div class="flex flex-col gap-4">
+      <p class="text-sm text-stone-700">您今天有多個團，請選擇要簽到哪一個：</p>
+      <div class="flex flex-col gap-2">
+        ${groups.map(g => `
+          <button class="card card-hover rounded-lg p-4 text-left" data-action="confirm-pick-group" data-gid="${g.id}">
+            <div class="heading-font text-lg">${escapeHtml(g.name)}</div>
+            <div class="text-xs text-stone-500 mt-1">${WEEKDAY_FULL[g.weekday]} · ${g.time}</div>
+          </button>
+        `).join('')}
+      </div>
+      <div class="flex justify-end">
+        <button class="btn btn-ghost" data-action="close-modal">取消</button>
+      </div>
+    </div>
+  `;
+}
+
+function confirmDeleteStudentTpl() {
+  const s = state.students.find(x => x.id === state.modal.data.id);
+  return `
+    <div class="flex flex-col gap-5">
+      <p class="text-sm text-stone-700">確定要刪除「${escapeHtml(s ? s.name : '')}」嗎？所有購課與簽到紀錄都會一併移除。學員會自動從所屬的團中移除。無法復原。</p>
+      <div class="flex gap-3 justify-end">
+        <button class="btn btn-ghost" data-action="close-modal">取消</button>
+        <button class="btn btn-danger" data-action="confirm-delete-student">確認刪除</button>
+      </div>
+    </div>
+  `;
+}
+
+function confirmDeleteGroupTpl() {
+  const g = state.groups.find(x => x.id === state.modal.data.id);
+  return `
+    <div class="flex flex-col gap-5">
+      <p class="text-sm text-stone-700">確定要刪除「${escapeHtml(g ? g.name : '')}」嗎？已記錄的出席會一併撤銷，學員的團體堂數會回補。</p>
+      <div class="flex gap-3 justify-end">
+        <button class="btn btn-ghost" data-action="close-modal">取消</button>
+        <button class="btn btn-danger" data-action="confirm-delete-group">確認刪除</button>
+      </div>
+    </div>
+  `;
+}
+
+function confirmDeleteDropinTpl() {
+  return `
+    <div class="flex flex-col gap-5">
+      <p class="text-sm text-stone-700">確定要刪除這筆紀錄嗎？</p>
+      <div class="flex gap-3 justify-end">
+        <button class="btn btn-ghost" data-action="close-modal">取消</button>
+        <button class="btn btn-danger" data-action="confirm-delete-dropin">確認刪除</button>
+      </div>
+    </div>
+  `;
+}
+
+function confirmResetTpl() {
+  return `
+    <div class="flex flex-col gap-5">
+      <p class="text-sm text-stone-700"><strong>警告：</strong>這會清除所有會員、團、單次簽到與購課紀錄，無法復原。</p>
+      <p class="text-sm text-stone-700">如尚未備份，建議先取消並執行「匯出備份」。</p>
+      <div class="flex gap-3 justify-end">
+        <button class="btn btn-ghost" data-action="close-modal">取消</button>
+        <button class="btn btn-danger" data-action="confirm-reset">確認清除</button>
+      </div>
+    </div>
+  `;
+}
+
+// ============ Helpers ============
+function escapeHtml(str) {
+  if (str == null) return '';
+  return String(str).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+// ============ Events ============
+function attachEvents() {
+  const fs = $('#front-search');
+  if (fs) fs.oninput = (e) => { state.query = e.target.value; render(); $('#front-search')?.focus(); };
+
+  const gs = $('#group-search');
+  if (gs) gs.oninput = (e) => {
+    state.modal.data.search = e.target.value;
+    captureGroupForm();
+    render();
+    setTimeout(() => $('#group-search')?.focus(), 0);
+  };
+
+  const pa = $('#purchase-amount');
+  if (pa) pa.oninput = (e) => {
+    if (state.modal && state.modal.type === 'add-purchase') {
+      state.modal.data.amount = e.target.value;
+      capturePurchaseForm();
+      render();
+      setTimeout(() => $('#purchase-amount')?.focus(), 0);
+    }
+  };
+
+  const ifEl = $('#import-file');
+  if (ifEl) ifEl.onchange = handleImport;
+
+  document.body.onclick = async (e) => {
+    // Handle modal background click: close only when clicking the overlay itself
+    const overlay = e.target.closest('[data-modal-bg]');
+    if (overlay && !e.target.closest('[data-modal-content]') && !e.target.closest('[data-action]')) {
+      state.modal = null;
+      render();
+      return;
+    }
+
+    const btn = e.target.closest('[data-action]');
+    if (!btn) return;
+    if (btn.disabled) return;
+    await handleAction(btn.dataset.action, btn);
+  };
+
+  const newStudentInput = $('#new-student-name');
+  if (newStudentInput) newStudentInput.onkeydown = (e) => { if (e.key === 'Enter') handleAction('submit-student'); };
+
+  const dropinInput = $('#dropin-input');
+  if (dropinInput) dropinInput.onkeydown = (e) => { if (e.key === 'Enter') handleAction('confirm-dropin'); };
+}
+
+function capturePurchaseForm() {
+  if (!state.modal || state.modal.type !== 'add-purchase') return;
+  state.modal.data.count = $('#purchase-count')?.value || state.modal.data.count;
+  state.modal.data.amount = $('#purchase-amount')?.value || state.modal.data.amount;
+  state.modal.data.note = $('#purchase-note')?.value || state.modal.data.note;
+}
+
+function captureGroupForm() {
+  if (!state.modal || (state.modal.type !== 'add-group' && state.modal.type !== 'edit-group')) return;
+  state.modal.data.name = $('#group-name')?.value || state.modal.data.name;
+  state.modal.data.time = $('#group-time')?.value || state.modal.data.time;
+}
+
+async function handleAction(action, btn) {
+  const dataset = btn?.dataset || {};
+  switch (action) {
+    case 'toggle-fullscreen': await toggleFullscreen(); break;
+    case 'toggle-mode':
+      state.mode = state.mode === 'front' ? 'admin' : 'front';
+      state.view = 'main';
+      state.selectedStudentId = null;
+      state.selectedGroupId = null;
+      state.selectedDate = null;
+      state.query = '';
+      render();
+      break;
+
+    case 'front-tab':
+      state.frontTab = dataset.tab;
+      state.selectedStudentId = null;
+      state.query = '';
+      render();
+      break;
+    case 'select-student':
+      state.selectedStudentId = dataset.id;
+      render();
+      break;
+    case 'back-search':
+      state.selectedStudentId = null;
+      render();
+      break;
+    case 'checkin-personal': await doCheckinPersonal(); break;
+    case 'checkin-group': await doCheckinGroupFlow(); break;
+    case 'confirm-pick-group': await doConfirmPickGroup(dataset.gid); break;
+    case 'confirm-dropin': await doDropin(); break;
+    case 'close-success':
+      state.successScreen = null;
+      render();
+      break;
+
+    case 'admin-tab':
+      state.adminTab = dataset.tab;
+      render();
+      break;
+    case 'open-student':
+      state.selectedStudentId = dataset.id;
+      state.view = 'studentDetail';
+      render();
+      break;
+    case 'back-admin':
+      state.view = 'main';
+      state.selectedStudentId = null;
+      state.selectedGroupId = null;
+      state.selectedDate = null;
+      render();
+      break;
+    case 'show-history':
+      state.view = 'studentHistory';
+      render();
+      break;
+    case 'back-detail':
+      state.view = 'studentDetail';
+      render();
+      break;
+
+    case 'open-group':
+      state.selectedGroupId = dataset.id;
+      state.view = 'groupDetail';
+      state.selectedDate = null;
+      render();
+      break;
+    case 'select-date':
+      state.selectedDate = dataset.date;
+      render();
+      break;
+    case 'toggle-attendance': await doToggleAttendance(dataset.sid); break;
+    case 'edit-group': await doStartEditGroup(); break;
+
+    case 'toggle-paid': await doTogglePaid(dataset.pid); break;
+    case 'delete-purchase': await doDeletePurchase(dataset.pid); break;
+    case 'delete-checkin': await doDeleteCheckin(dataset.pid); break;
+    case 'delete-student':
+      state.modal = { type: 'confirm-delete-student', data: { id: state.selectedStudentId } };
+      render();
+      break;
+    case 'delete-group':
+      state.modal = { type: 'confirm-delete-group', data: { id: state.selectedGroupId } };
+      render();
+      break;
+    case 'delete-dropin':
+      state.modal = { type: 'confirm-delete-dropin', data: { id: dataset.id } };
+      render();
+      break;
+    case 'confirm-delete-student': await doDeleteStudent(state.modal.data.id); break;
+    case 'confirm-delete-group': await doDeleteGroup(state.modal.data.id); break;
+    case 'confirm-delete-dropin': await doDeleteDropin(state.modal.data.id); break;
+
+    case 'open-modal':
+      state.modal = { type: dataset.modal, data: {} };
+      if (dataset.modal === 'add-purchase') {
+        state.modal.data = { type: 'personal', count: '10', amount: '', paid: false, note: '' };
+      }
+      if (dataset.modal === 'add-group') {
+        state.modal.data = { name: '', weekday: 1, time: '19:00', selectedIds: [], search: '' };
+      }
+      render();
+      setTimeout(() => {
+        $('#new-student-name')?.focus();
+        $('#group-name')?.focus();
+      }, 50);
+      break;
+    case 'close-modal':
+      state.modal = null;
+      render();
+      break;
+    case 'submit-student': await doAddStudent(); break;
+    case 'submit-purchase': await doAddPurchase(); break;
+    case 'submit-group': await doSubmitGroup(); break;
+
+    case 'set-preset':
+      if (state.modal && state.modal.type === 'add-purchase') {
+        capturePurchaseForm();
+        state.modal.data.count = dataset.val;
+        render();
+      }
+      break;
+    case 'set-purchase-type':
+      if (state.modal && state.modal.type === 'add-purchase') {
+        capturePurchaseForm();
+        state.modal.data.type = dataset.val;
+        render();
+      }
+      break;
+    case 'set-paid':
+      if (state.modal && state.modal.type === 'add-purchase') {
+        capturePurchaseForm();
+        state.modal.data.paid = dataset.val === '1';
+        render();
+      }
+      break;
+    case 'set-weekday':
+      if (state.modal && (state.modal.type === 'add-group' || state.modal.type === 'edit-group')) {
+        captureGroupForm();
+        state.modal.data.weekday = parseInt(dataset.val, 10);
+        render();
+      }
+      break;
+    case 'toggle-group-student':
+      if (state.modal && (state.modal.type === 'add-group' || state.modal.type === 'edit-group')) {
+        captureGroupForm();
+        const id = dataset.id;
+        const sel = state.modal.data.selectedIds;
+        state.modal.data.selectedIds = sel.includes(id) ? sel.filter(x => x !== id) : [...sel, id];
+        render();
+      }
+      break;
+    case 'select-all-group':
+      if (state.modal && (state.modal.type === 'add-group' || state.modal.type === 'edit-group')) {
+        captureGroupForm();
+        state.modal.data.selectedIds = state.students.map(s => s.id);
+        render();
+      }
+      break;
+    case 'clear-selected-group':
+      if (state.modal && (state.modal.type === 'add-group' || state.modal.type === 'edit-group')) {
+        captureGroupForm();
+        state.modal.data.selectedIds = [];
+        render();
+      }
+      break;
+
+    case 'export-data': await exportData(); break;
+    case 'trigger-import': $('#import-file')?.click(); break;
+    case 'reset-all':
+      state.modal = { type: 'confirm-reset', data: {} };
+      render();
+      break;
+    case 'confirm-reset': await doResetAll(); break;
+  }
+}
+
+// ============ Mutations ============
+async function doAddStudent() {
+  const input = $('#new-student-name');
+  const name = input ? input.value.trim() : '';
+  if (!name) {
+    showToast('請輸入姓名', 'error');
+    return;
+  }
+  if (state.students.find(s => s.name === name)) {
+    showToast('已有同名學員', 'error');
+    return;
+  }
+  try {
+    const student = { id: newId('s'), name, purchases: [], checkins: [], createdAt: Date.now() };
+    await dbPut('students', student);
+    state.students.unshift(student);
+    state.modal = null;
+    render();
+    showToast(`已新增「${name}」`);
+  } catch (err) {
+    showToast('新增失敗：' + (err.message || err), 'error');
+  }
+}
+
+async function doAddPurchase() {
+  capturePurchaseForm();
+  const count = parseInt(state.modal.data.count, 10);
+  const amount = state.modal.data.amount;
+  const note = state.modal.data.note || '';
+  const paid = state.modal.data.paid;
+  const type = state.modal.data.type || 'personal';
+  if (!count || count <= 0) {
+    showToast('請輸入有效的堂數', 'error');
+    return;
+  }
+
+  const s = state.students.find(x => x.id === state.selectedStudentId);
+  if (!s) return;
+  try {
+    s.purchases.push({
+      id: newId('p'), type, count,
+      amount: amount ? parseInt(amount, 10) : 0,
+      paid: !!paid, note: note.trim(), at: Date.now(),
+    });
+    await dbPut('students', s);
+    state.modal = null;
+    render();
+    showToast(`購入 ${count} 堂${type === 'group' ? '（團體）' : '（個人）'}`);
+  } catch (err) {
+    showToast('新增失敗：' + (err.message || err), 'error');
+  }
+}
+
+async function doSubmitGroup() {
+  captureGroupForm();
+  const data = state.modal.data;
+  if (!data.name?.trim() || data.weekday == null || !data.time || data.selectedIds.length === 0) {
+    showToast('請填寫團名、上課日、時間、至少一位學員', 'error');
+    return;
+  }
+
+  try {
+    if (state.modal.type === 'edit-group') {
+      const g = state.groups.find(x => x.id === data.id);
+      if (!g) return;
+      g.name = data.name.trim();
+      g.weekday = data.weekday;
+      g.time = data.time;
+      g.studentIds = [...data.selectedIds];
+      await dbPut('groups', g);
+      state.modal = null;
+      render();
+      showToast('團已更新');
+    } else {
+      const g = {
+        id: newId('g'),
+        name: data.name.trim(),
+        weekday: data.weekday,
+        time: data.time,
+        studentIds: [...data.selectedIds],
+        attendance: {},
+        createdAt: Date.now(),
+      };
+      await dbPut('groups', g);
+      state.groups.push(g);
+      state.modal = null;
+      render();
+      showToast('團已建立');
+    }
+  } catch (err) {
+    showToast('儲存失敗：' + (err.message || err), 'error');
+  }
+}
+
+async function doStartEditGroup() {
+  const g = state.groups.find(x => x.id === state.selectedGroupId);
+  if (!g) return;
+  state.modal = {
+    type: 'edit-group',
+    data: {
+      id: g.id,
+      name: g.name,
+      weekday: g.weekday,
+      time: g.time,
+      selectedIds: [...g.studentIds],
+      search: '',
+    }
+  };
+  render();
+}
+
+async function doCheckinPersonal() {
+  const s = state.students.find(x => x.id === state.selectedStudentId);
+  if (!s) return;
+  if (remaining(s, 'personal') <= 0) { showToast('個人課堂數已用完', 'error'); return; }
+  s.checkins.push({ id: newId('c'), type: 'personal', source: 'self', at: Date.now() });
+  await dbPut('students', s);
+  showToast('簽到成功');
+  state.successScreen = { type: 'member', checkinType: 'personal', name: s.name, remaining: remaining(s, 'personal') };
+  state.selectedStudentId = null;
+  state.query = '';
+  render();
+  setTimeout(() => { if (state.successScreen) { state.successScreen = null; render(); } }, 4000);
+}
+
+async function doCheckinGroupFlow() {
+  const s = state.students.find(x => x.id === state.selectedStudentId);
+  if (!s) return;
+  if (remaining(s, 'group') <= 0) { showToast('團體課堂數已用完', 'error'); return; }
+
+  const todayGroups = studentGroupsToday(s);
+  if (todayGroups.length === 0) {
+    // No group today, but still allow group checkin (just record without group)
+    await doFinalCheckinGroup(s, null);
+  } else if (todayGroups.length === 1) {
+    await doFinalCheckinGroup(s, todayGroups[0]);
+  } else {
+    state.modal = { type: 'pick-group', data: { groups: todayGroups } };
+    render();
+  }
+}
+
+async function doConfirmPickGroup(groupId) {
+  const s = state.students.find(x => x.id === state.selectedStudentId);
+  const g = state.groups.find(x => x.id === groupId);
+  if (!s || !g) return;
+  state.modal = null;
+  await doFinalCheckinGroup(s, g);
+}
+
+async function doFinalCheckinGroup(student, group) {
+  const checkinId = newId('c');
+  student.checkins.push({
+    id: checkinId,
+    type: 'group',
+    source: 'self',
+    groupId: group ? group.id : null,
+    at: Date.now(),
+  });
+  await dbPut('students', student);
+
+  if (group) {
+    if (!group.attendance) group.attendance = {};
+    const key = todayKey();
+    if (!group.attendance[key]) group.attendance[key] = {};
+    group.attendance[key][student.id] = { present: true, checkinId };
+    await dbPut('groups', group);
+  }
+
+  showToast('簽到成功');
+  state.successScreen = {
+    type: 'member',
+    checkinType: 'group',
+    name: student.name,
+    groupName: group ? group.name : null,
+    remaining: remaining(student, 'group'),
+  };
+  state.selectedStudentId = null;
+  state.query = '';
+  render();
+  setTimeout(() => { if (state.successScreen) { state.successScreen = null; render(); } }, 4000);
+}
+
+async function doDropin() {
+  const name = $('#dropin-input')?.value.trim();
+  if (!name) return;
+  const dropin = { id: newId('d'), name, at: Date.now() };
+  await dbPut('dropins', dropin);
+  state.dropins.unshift(dropin);
+  showToast('簽到成功');
+  state.successScreen = { type: 'dropin', name };
+  render();
+  setTimeout(() => { if (state.successScreen) { state.successScreen = null; render(); } }, 4000);
+}
+
+async function doTogglePaid(purchaseId) {
+  const s = state.students.find(x => x.id === state.selectedStudentId);
+  if (!s) return;
+  const p = s.purchases.find(x => x.id === purchaseId);
+  if (!p) return;
+  p.paid = !p.paid;
+  await dbPut('students', s);
+  showToast(p.paid ? '標記為已繳' : '標記為未繳');
+}
+
+async function doDeletePurchase(purchaseId) {
+  const s = state.students.find(x => x.id === state.selectedStudentId);
+  if (!s) return;
+  s.purchases = s.purchases.filter(x => x.id !== purchaseId);
+  await dbPut('students', s);
+  showToast('已刪除');
+}
+
+async function doDeleteCheckin(checkinId) {
+  const s = state.students.find(x => x.id === state.selectedStudentId);
+  if (!s) return;
+  const checkin = s.checkins.find(x => x.id === checkinId);
+  if (checkin && checkin.groupId) {
+    const g = state.groups.find(x => x.id === checkin.groupId);
+    if (g && g.attendance) {
+      Object.keys(g.attendance).forEach(dayK => {
+        const att = g.attendance[dayK];
+        if (att[s.id]?.checkinId === checkinId) {
+          att[s.id] = { present: false, checkinId: null };
+        }
+      });
+      await dbPut('groups', g);
+    }
+  }
+  s.checkins = s.checkins.filter(x => x.id !== checkinId);
+  await dbPut('students', s);
+  showToast('已撤銷');
+}
+
+async function doDeleteStudent(id) {
+  // Remove from all groups
+  for (const g of state.groups) {
+    if (g.studentIds.includes(id)) {
+      g.studentIds = g.studentIds.filter(x => x !== id);
+      if (g.attendance) {
+        Object.keys(g.attendance).forEach(dayK => {
+          delete g.attendance[dayK][id];
+        });
+      }
+      await dbPut('groups', g);
+    }
+  }
+  await dbDelete('students', id);
+  state.students = state.students.filter(s => s.id !== id);
+  state.modal = null;
+  state.view = 'main';
+  state.selectedStudentId = null;
+  showToast('已刪除');
+}
+
+async function doDeleteGroup(id) {
+  const g = state.groups.find(x => x.id === id);
+  if (g && g.attendance) {
+    // Roll back checkins
+    for (const dayK of Object.keys(g.attendance)) {
+      const att = g.attendance[dayK];
+      for (const sid of Object.keys(att)) {
+        const a = att[sid];
+        if (a.present && a.checkinId) {
+          const s = state.students.find(x => x.id === sid);
+          if (s) {
+            s.checkins = s.checkins.filter(c => c.id !== a.checkinId);
+            await dbPut('students', s);
+          }
+        }
+      }
+    }
+  }
+  await dbDelete('groups', id);
+  state.groups = state.groups.filter(x => x.id !== id);
+  state.modal = null;
+  state.view = 'main';
+  state.selectedGroupId = null;
+  showToast('團已刪除');
+}
+
+async function doDeleteDropin(id) {
+  await dbDelete('dropins', id);
+  state.dropins = state.dropins.filter(d => d.id !== id);
+  state.modal = null;
+  showToast('已刪除');
+}
+
+async function doToggleAttendance(studentId) {
+  const g = state.groups.find(c => c.id === state.selectedGroupId);
+  const student = state.students.find(s => s.id === studentId);
+  if (!g || !student) return;
+  // Only allow editing today
+  const dayK = state.selectedDate || todayKey();
+  if (dayK !== todayKey()) {
+    showToast('只能編輯今天的出席紀錄', 'error');
+    return;
+  }
+
+  if (!g.attendance) g.attendance = {};
+  if (!g.attendance[dayK]) g.attendance[dayK] = {};
+  const current = g.attendance[dayK][studentId] || { present: false, checkinId: null };
+
+  if (!current.present) {
+    if (remaining(student, 'group') <= 0) {
+      showToast(`${student.name} 已無團體課堂數`, 'error');
+      return;
+    }
+    const checkinId = newId('c');
+    student.checkins.push({
+      id: checkinId,
+      type: 'group',
+      source: 'class',
+      groupId: g.id,
+      at: Date.now(),
+    });
+    g.attendance[dayK][studentId] = { present: true, checkinId };
+  } else {
+    student.checkins = student.checkins.filter(c => c.id !== current.checkinId);
+    g.attendance[dayK][studentId] = { present: false, checkinId: null };
+  }
+  await dbPut('students', student);
+  await dbPut('groups', g);
+  render();
+}
+
+async function doResetAll() {
+  for (const store of STORES) await dbClear(store);
+  state.students = [];
+  state.groups = [];
+  state.dropins = [];
+  state.modal = null;
+  state.view = 'main';
+  state.adminTab = 'members';
+  showToast('資料已清除');
+}
+
+// ============ Backup ============
+async function exportData() {
+  const data = {
+    version: 2,
+    exportedAt: new Date().toISOString(),
+    students: state.students,
+    groups: state.groups,
+    dropins: state.dropins,
+  };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const date = new Date().toISOString().slice(0, 10);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `freddy-backup-${date}.json`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  showToast('備份已下載');
+}
+
+function handleImport(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = async (evt) => {
+    try {
+      const data = JSON.parse(evt.target.result);
+      if (!data.students || !Array.isArray(data.students)) throw new Error('format');
+      if (!confirm('匯入會「合併」備份檔的資料到目前的資料中。同 ID 的會被覆蓋。確定繼續嗎？')) {
+        e.target.value = '';
+        return;
+      }
+      for (const s of (data.students || [])) await dbPut('students', s);
+      for (const g of (data.groups || [])) await dbPut('groups', g);
+      for (const d of (data.dropins || [])) await dbPut('dropins', d);
+      await loadAll();
+      showToast('匯入成功');
+    } catch (err) {
+      showToast('匯入失敗：檔案格式不正確', 'error');
+    }
+    e.target.value = '';
+  };
+  reader.readAsText(file);
+}
+
+// ============ Fullscreen ============
+async function toggleFullscreen() {
+  try {
+    if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+      const el = document.documentElement;
+      if (el.requestFullscreen) await el.requestFullscreen();
+      else if (el.webkitRequestFullscreen) await el.webkitRequestFullscreen();
+    } else {
+      if (document.exitFullscreen) await document.exitFullscreen();
+      else if (document.webkitExitFullscreen) await document.webkitExitFullscreen();
+    }
+  } catch (err) {
+    showToast('iPad Safari 不支援強制全螢幕，請用「加入主畫面」', 'error');
+  }
+}
+
+document.addEventListener('fullscreenchange', () => {
+  state.isFullscreen = !!document.fullscreenElement;
+  render();
+});
+document.addEventListener('webkitfullscreenchange', () => {
+  state.isFullscreen = !!document.webkitFullscreenElement;
+  render();
+});
+
+// ============ Init ============
+async function loadAll() {
+  state.students = (await dbGetAll('students')).sort((a,b) => (b.createdAt||0) - (a.createdAt||0));
+  state.dropins = (await dbGetAll('dropins')).sort((a,b) => b.at - a.at);
+  state.groups = await dbGetAll('groups');
+}
+
+(async () => {
+  try {
+    await openDB();
+    await loadAll();
+    state.loading = false;
+    render();
+  } catch (err) {
+    state.loading = false;
+    showToast('資料庫初始化失敗：' + err.message, 'error');
+    render();
+  }
+})();
+</script>
+</body>
+</html>
