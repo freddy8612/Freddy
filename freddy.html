@@ -254,6 +254,9 @@ const state = {
   statsRange: 'all', // 'today' | '7d' | '30d' | 'month' | 'all' | 'custom'
   statsFrom: '', // yyyy-mm-dd for custom
   statsTo: '',   // yyyy-mm-dd for custom
+  dropinsRange: 'all',
+  dropinsFrom: '',
+  dropinsTo: '',
 };
 
 // ============ IndexedDB ============
@@ -1100,9 +1103,13 @@ function dropinsTabTpl() {
     `;
   }
 
-  // Tally same-name counts (case-insensitive, trimmed)
+  const { from, to, label } = getRange(state.dropinsRange, state.dropinsFrom, state.dropinsTo);
+  const inRange = (ts) => ts >= from && ts < to;
+  const filtered = state.dropins.filter(d => inRange(d.at));
+
+  // Tally same-name counts within range
   const tally = {};
-  state.dropins.forEach(d => {
+  filtered.forEach(d => {
     const key = (d.name || '').trim();
     if (!key) return;
     if (!tally[key]) tally[key] = { name: key, count: 0, lastAt: 0 };
@@ -1114,66 +1121,111 @@ function dropinsTabTpl() {
     return b.lastAt - a.lastAt;
   });
 
-  const grouped = state.dropins.reduce((acc, d) => {
+  const grouped = filtered.reduce((acc, d) => {
     const day = new Date(d.at).toLocaleDateString('zh-TW', { year: 'numeric', month: 'long', day: 'numeric' });
     if (!acc[day]) acc[day] = [];
     acc[day].push(d);
     return acc;
   }, {});
 
+  const presets = [
+    { id: 'today', label: '今天' },
+    { id: '7d', label: '近 7 日' },
+    { id: '30d', label: '近 30 日' },
+    { id: 'month', label: '本月' },
+    { id: 'all', label: '全部' },
+    { id: 'custom', label: '自訂' },
+  ];
+  const isCustom = state.dropinsRange === 'custom';
+
   return `
-    <div class="flex items-center justify-between mb-5"><div class="text-sm text-stone-500">共 ${state.dropins.length} 筆 · ${tallyList.length} 人</div></div>
+    <div class="flex items-center justify-between mb-5">
+      <div class="text-sm text-stone-500">期間共 ${filtered.length} 筆 · ${tallyList.length} 人</div>
+    </div>
 
     <div class="card rounded-2xl p-5 mb-6">
-      <div class="flex items-center justify-between mb-4">
-        <div class="display-font text-lg">人數統計</div>
-        <div class="text-xs text-stone-500">依姓名累計</div>
+      <div class="flex items-center justify-between mb-3">
+        <div class="display-font text-lg">時間範圍</div>
+        <div class="text-xs text-stone-500">${label}</div>
       </div>
-      <div class="flex flex-col gap-2">
-        ${tallyList.map(t => `
-          <div class="flex items-center justify-between p-3 rounded-lg" style="background:#fafaf9;">
-            <div class="font-semibold">${escapeHtml(t.name)}</div>
-            <div class="flex items-center gap-2">
-              <span class="big-number tabular-nums" style="font-size:20px;">×${t.count}</span>
-              <span class="text-xs text-stone-500">次</span>
+      <div class="flex gap-2 flex-wrap ${isCustom ? 'mb-3' : ''}">
+        ${presets.map(p => `
+          <button class="btn ${state.dropinsRange === p.id ? 'btn-primary' : 'btn-secondary'}" style="padding:6px 14px; font-size:13px;" data-action="set-dropins-range" data-val="${p.id}">${p.label}</button>
+        `).join('')}
+      </div>
+      ${isCustom ? `
+        <div class="grid grid-cols-2 gap-3 mt-3">
+          <div>
+            <label class="label-font text-xs text-stone-500 mb-1" style="display:block;">起始日</label>
+            <input type="date" id="dropins-from" value="${state.dropinsFrom || ''}" />
+          </div>
+          <div>
+            <label class="label-font text-xs text-stone-500 mb-1" style="display:block;">結束日</label>
+            <input type="date" id="dropins-to" value="${state.dropinsTo || ''}" />
+          </div>
+        </div>
+      ` : ''}
+    </div>
+
+    ${filtered.length === 0 ? `
+      <div class="card rounded-2xl empty-state">
+        <div class="text-sm text-stone-500">期間內沒有單次簽到紀錄</div>
+      </div>
+    ` : `
+      <div class="card rounded-2xl p-5 mb-6">
+        <div class="flex items-center justify-between mb-4">
+          <div class="display-font text-lg">人數統計</div>
+          <span class="pill pill-stone">${label}</span>
+        </div>
+        <div class="flex flex-col gap-2">
+          ${tallyList.map(t => `
+            <div class="flex items-center justify-between p-3 rounded-lg" style="background:#fafaf9;">
+              <div class="font-semibold">${escapeHtml(t.name)}</div>
+              <div class="flex items-center gap-2">
+                <span class="big-number tabular-nums" style="font-size:20px;">×${t.count}</span>
+                <span class="text-xs text-stone-500">次</span>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+
+      <div class="label-font text-xs text-stone-500 mb-3" style="padding-left:4px;">每日紀錄</div>
+      <div class="flex flex-col gap-6">
+        ${Object.entries(grouped).map(([day, list]) => `
+          <div>
+            <div class="label-font text-xs text-stone-500 mb-3" style="padding-left:4px;">${day} · ${list.length} 人</div>
+            <div class="flex flex-col gap-2">
+              ${list.map((d, i) => `
+                <div class="card rounded-lg p-4 flex items-center justify-between anim-slide" style="animation-delay:${Math.min(i*30,200)}ms;">
+                  <div class="flex items-center gap-3">
+                    <div class="avatar avatar-dark">${icons.check}</div>
+                    <div>
+                      <div class="font-semibold">${escapeHtml(d.name)}</div>
+                      <div class="text-xs text-stone-500 tabular-nums">${formatTimeOnly(d.at)}</div>
+                    </div>
+                  </div>
+                  <button class="btn-icon text-stone-400" data-action="delete-dropin" data-id="${d.id}">${icons.trash}</button>
+                </div>
+              `).join('')}
             </div>
           </div>
         `).join('')}
       </div>
-    </div>
-
-    <div class="label-font text-xs text-stone-500 mb-3" style="padding-left:4px;">每日紀錄</div>
-    <div class="flex flex-col gap-6">
-      ${Object.entries(grouped).map(([day, list]) => `
-        <div>
-          <div class="label-font text-xs text-stone-500 mb-3" style="padding-left:4px;">${day} · ${list.length} 人</div>
-          <div class="flex flex-col gap-2">
-            ${list.map((d, i) => `
-              <div class="card rounded-lg p-4 flex items-center justify-between anim-slide" style="animation-delay:${Math.min(i*30,200)}ms;">
-                <div class="flex items-center gap-3">
-                  <div class="avatar avatar-dark">${icons.check}</div>
-                  <div>
-                    <div class="font-semibold">${escapeHtml(d.name)}</div>
-                    <div class="text-xs text-stone-500 tabular-nums">${formatTimeOnly(d.at)}</div>
-                  </div>
-                </div>
-                <button class="btn-icon text-stone-400" data-action="delete-dropin" data-id="${d.id}">${icons.trash}</button>
-              </div>
-            `).join('')}
-          </div>
-        </div>
-      `).join('')}
-    </div>
+    `}
   `;
 }
 
 // ===== Stats =====
 function getStatsRange() {
+  return getRange(state.statsRange, state.statsFrom, state.statsTo);
+}
+
+function getRange(rangeId, customFrom, customTo) {
   const now = new Date();
   const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
-  const range = state.statsRange || 'all';
   let from, to, label;
-  switch (range) {
+  switch (rangeId) {
     case 'today':
       from = todayStart;
       to = todayStart + 86400000;
@@ -1195,10 +1247,10 @@ function getStatsRange() {
       label = '本月';
       break;
     case 'custom':
-      if (state.statsFrom && state.statsTo) {
-        from = dayKeyToDate(state.statsFrom);
-        to = dayKeyToDate(state.statsTo) + 86400000;
-        label = `${state.statsFrom} ~ ${state.statsTo}`;
+      if (customFrom && customTo) {
+        from = dayKeyToDate(customFrom);
+        to = dayKeyToDate(customTo) + 86400000;
+        label = `${customFrom} ~ ${customTo}`;
       } else {
         from = 0;
         to = Date.now() + 86400000;
@@ -1748,6 +1800,17 @@ function attachEvents() {
     render();
   };
 
+  const dFrom = $('#dropins-from');
+  if (dFrom) dFrom.onchange = (e) => {
+    state.dropinsFrom = e.target.value;
+    render();
+  };
+  const dTo = $('#dropins-to');
+  if (dTo) dTo.onchange = (e) => {
+    state.dropinsTo = e.target.value;
+    render();
+  };
+
   document.body.onclick = async (e) => {
     // Handle modal background click: close only when clicking the overlay itself
     const overlay = e.target.closest('[data-modal-bg]');
@@ -1968,6 +2031,18 @@ async function handleAction(action, btn) {
         weekAgo.setDate(today.getDate() - 6);
         state.statsTo = dayKey(today.getTime());
         state.statsFrom = dayKey(weekAgo.getTime());
+      }
+      render();
+      break;
+
+    case 'set-dropins-range':
+      state.dropinsRange = dataset.val;
+      if (dataset.val === 'custom' && !state.dropinsFrom) {
+        const today = new Date();
+        const weekAgo = new Date();
+        weekAgo.setDate(today.getDate() - 6);
+        state.dropinsTo = dayKey(today.getTime());
+        state.dropinsFrom = dayKey(weekAgo.getTime());
       }
       render();
       break;
