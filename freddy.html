@@ -251,6 +251,9 @@ const state = {
   modal: null,
   isFullscreen: false,
   successScreen: null,
+  statsRange: 'all', // 'today' | '7d' | '30d' | 'month' | 'all' | 'custom'
+  statsFrom: '', // yyyy-mm-dd for custom
+  statsTo: '',   // yyyy-mm-dd for custom
 };
 
 // ============ IndexedDB ============
@@ -1165,70 +1168,200 @@ function dropinsTabTpl() {
 }
 
 // ===== Stats =====
+function getStatsRange() {
+  const now = new Date();
+  const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+  const range = state.statsRange || 'all';
+  let from, to, label;
+  switch (range) {
+    case 'today':
+      from = todayStart;
+      to = todayStart + 86400000;
+      label = '今天';
+      break;
+    case '7d':
+      from = todayStart - 6 * 86400000;
+      to = todayStart + 86400000;
+      label = '近 7 日';
+      break;
+    case '30d':
+      from = todayStart - 29 * 86400000;
+      to = todayStart + 86400000;
+      label = '近 30 日';
+      break;
+    case 'month':
+      from = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
+      to = new Date(now.getFullYear(), now.getMonth() + 1, 1).getTime();
+      label = '本月';
+      break;
+    case 'custom':
+      if (state.statsFrom && state.statsTo) {
+        from = dayKeyToDate(state.statsFrom);
+        to = dayKeyToDate(state.statsTo) + 86400000;
+        label = `${state.statsFrom} ~ ${state.statsTo}`;
+      } else {
+        from = 0;
+        to = Date.now() + 86400000;
+        label = '請選擇日期';
+      }
+      break;
+    case 'all':
+    default:
+      from = 0;
+      to = Date.now() + 86400000;
+      label = '所有時間';
+  }
+  return { from, to, label };
+}
+
 function statsTabTpl() {
+  const { from, to, label } = getStatsRange();
+  const inRange = (ts) => ts >= from && ts < to;
+
   const totalMembers = state.students.length;
   const totalPersonalRem = state.students.reduce((sum, s) => sum + remaining(s, 'personal'), 0);
   const totalGroupRem = state.students.reduce((sum, s) => sum + remaining(s, 'group'), 0);
-  const totalSessionsAttended = state.students.reduce((sum, s) => sum + totalUsed(s), 0);
-  const totalPersonalUsed = state.students.reduce((sum, s) => sum + totalUsed(s, 'personal'), 0);
-  const totalGroupUsed = state.students.reduce((sum, s) => sum + totalUsed(s, 'group'), 0);
-  const totalDropins = state.dropins.length;
+
+  // Range-filtered counts
+  const personalUsedInRange = state.students.reduce((sum, s) => sum + s.checkins.filter(c => inRange(c.at) && checkinType(c) === 'personal').length, 0);
+  const groupUsedInRange = state.students.reduce((sum, s) => sum + s.checkins.filter(c => inRange(c.at) && checkinType(c) === 'group').length, 0);
+  const dropinsInRange = state.dropins.filter(d => inRange(d.at)).length;
+  const totalCheckinsInRange = personalUsedInRange + groupUsedInRange + dropinsInRange;
+
+  // Range revenue & unpaid
+  const revenueInRange = state.students.reduce((sum, s) => sum + s.purchases.filter(p => inRange(p.at) && p.paid).reduce((a, p) => a + (p.amount || 0), 0), 0);
+  const unpaidInRange = state.students.reduce((sum, s) => sum + s.purchases.filter(p => inRange(p.at) && !p.paid).reduce((a, p) => a + (p.amount || 0), 0), 0);
   const totalUnpaidAll = state.students.reduce((sum, s) => sum + totalUnpaid(s), 0);
-  const totalRevenue = state.students.reduce((sum, s) => sum + s.purchases.reduce((a,p) => a + (p.paid ? (p.amount || 0) : 0), 0), 0);
 
-  const now = new Date();
-  const thisMonthStart = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
-  const memberCheckinsThisMonth = state.students.reduce((sum, s) => sum + s.checkins.filter(c => c.at >= thisMonthStart).length, 0);
-  const dropinsThisMonth = state.dropins.filter(d => d.at >= thisMonthStart).length;
-
-  const days = [];
-  for (let i = 6; i >= 0; i--) {
-    const d = new Date();
-    d.setHours(0, 0, 0, 0);
-    d.setDate(d.getDate() - i);
-    const dayStart = d.getTime();
-    const dayEnd = dayStart + 86400000;
-    const personalCount = state.students.reduce((sum, s) => sum + s.checkins.filter(c => c.at >= dayStart && c.at < dayEnd && checkinType(c) === 'personal').length, 0);
-    const groupCount = state.students.reduce((sum, s) => sum + s.checkins.filter(c => c.at >= dayStart && c.at < dayEnd && checkinType(c) === 'group').length, 0);
-    const dropinCount = state.dropins.filter(x => x.at >= dayStart && x.at < dayEnd).length;
-    days.push({
-      label: `${d.getMonth()+1}/${d.getDate()}`,
-      weekday: WEEKDAY_LABELS[d.getDay()],
-      personal: personalCount, group: groupCount, dropin: dropinCount,
-      total: personalCount + groupCount + dropinCount,
-    });
+  // Bar chart: choose dynamic granularity based on range
+  const rangeDays = Math.ceil((to - from) / 86400000);
+  // Cap chart bars at 14 (daily) or condense to weeks if longer
+  const chartDays = [];
+  if (rangeDays <= 14) {
+    // Daily view
+    for (let i = 0; i < rangeDays; i++) {
+      const dayStart = from + i * 86400000;
+      const dayEnd = dayStart + 86400000;
+      if (dayEnd > Date.now() + 86400000) break;
+      const d = new Date(dayStart);
+      const personalCount = state.students.reduce((sum, s) => sum + s.checkins.filter(c => c.at >= dayStart && c.at < dayEnd && checkinType(c) === 'personal').length, 0);
+      const groupCount = state.students.reduce((sum, s) => sum + s.checkins.filter(c => c.at >= dayStart && c.at < dayEnd && checkinType(c) === 'group').length, 0);
+      const dropinCount = state.dropins.filter(x => x.at >= dayStart && x.at < dayEnd).length;
+      chartDays.push({
+        label: `${d.getMonth()+1}/${d.getDate()}`,
+        weekday: WEEKDAY_LABELS[d.getDay()],
+        personal: personalCount, group: groupCount, dropin: dropinCount,
+        total: personalCount + groupCount + dropinCount,
+      });
+    }
+  } else {
+    // Weekly buckets
+    const weekMs = 7 * 86400000;
+    const buckets = Math.min(Math.ceil(rangeDays / 7), 12);
+    for (let i = 0; i < buckets; i++) {
+      const bStart = from + i * weekMs;
+      const bEnd = Math.min(bStart + weekMs, to);
+      if (bStart >= to) break;
+      const d = new Date(bStart);
+      const personalCount = state.students.reduce((sum, s) => sum + s.checkins.filter(c => c.at >= bStart && c.at < bEnd && checkinType(c) === 'personal').length, 0);
+      const groupCount = state.students.reduce((sum, s) => sum + s.checkins.filter(c => c.at >= bStart && c.at < bEnd && checkinType(c) === 'group').length, 0);
+      const dropinCount = state.dropins.filter(x => x.at >= bStart && x.at < bEnd).length;
+      chartDays.push({
+        label: `${d.getMonth()+1}/${d.getDate()}`,
+        weekday: '週',
+        personal: personalCount, group: groupCount, dropin: dropinCount,
+        total: personalCount + groupCount + dropinCount,
+      });
+    }
   }
-  const maxDay = Math.max(...days.map(d => d.total), 1);
+  const maxDay = Math.max(...chartDays.map(d => d.total), 1);
+
+  // Top dropin tally in range
+  const dropinTally = {};
+  state.dropins.filter(d => inRange(d.at)).forEach(d => {
+    const key = (d.name || '').trim();
+    if (!key) return;
+    dropinTally[key] = (dropinTally[key] || 0) + 1;
+  });
+  const dropinTallyList = Object.entries(dropinTally).map(([name, count]) => ({ name, count })).sort((a,b) => b.count - a.count).slice(0, 5);
+
+  const presets = [
+    { id: 'today', label: '今天' },
+    { id: '7d', label: '近 7 日' },
+    { id: '30d', label: '近 30 日' },
+    { id: 'month', label: '本月' },
+    { id: 'all', label: '全部' },
+    { id: 'custom', label: '自訂' },
+  ];
+
+  const isCustom = state.statsRange === 'custom';
 
   return `
     <div class="flex flex-col gap-6">
+      <!-- Date range filter -->
+      <div class="card rounded-2xl p-5">
+        <div class="flex items-center justify-between mb-3">
+          <div class="display-font text-lg">統計範圍</div>
+          <div class="text-xs text-stone-500">${label}</div>
+        </div>
+        <div class="flex gap-2 flex-wrap mb-3">
+          ${presets.map(p => `
+            <button class="btn ${state.statsRange === p.id ? 'btn-primary' : 'btn-secondary'}" style="padding:6px 14px; font-size:13px;" data-action="set-stats-range" data-val="${p.id}">${p.label}</button>
+          `).join('')}
+        </div>
+        ${isCustom ? `
+          <div class="grid grid-cols-2 gap-3 mt-3">
+            <div>
+              <label class="label-font text-xs text-stone-500 mb-1" style="display:block;">起始日</label>
+              <input type="date" id="stats-from" value="${state.statsFrom || ''}" />
+            </div>
+            <div>
+              <label class="label-font text-xs text-stone-500 mb-1" style="display:block;">結束日</label>
+              <input type="date" id="stats-to" value="${state.statsTo || ''}" />
+            </div>
+          </div>
+        ` : ''}
+      </div>
+
       <div class="grid grid-cols-2 gap-3">
         <div class="stat-card"><div class="stat-label">會員人數</div><div><span class="stat-value">${totalMembers}</span><span class="stat-sub">位</span></div></div>
-        <div class="stat-card"><div class="stat-label">本月總簽到</div><div><span class="stat-value">${memberCheckinsThisMonth + dropinsThisMonth}</span><span class="stat-sub">人次</span></div></div>
+        <div class="stat-card"><div class="stat-label">期間總簽到</div><div><span class="stat-value">${totalCheckinsInRange}</span><span class="stat-sub">人次</span></div></div>
         <div class="stat-card" style="background:#fef3c7; border-color:#fcd34d;"><div class="stat-label" style="color:#92400e;">個人課剩餘</div><div><span class="stat-value" style="color:#92400e;">${totalPersonalRem}</span><span class="stat-sub" style="color:#92400e;">堂</span></div></div>
         <div class="stat-card" style="background:#dbeafe; border-color:#93c5fd;"><div class="stat-label" style="color:#1e40af;">團體課剩餘</div><div><span class="stat-value" style="color:#1e40af;">${totalGroupRem}</span><span class="stat-sub" style="color:#1e40af;">堂</span></div></div>
       </div>
 
       <div class="card rounded-2xl p-6">
-        <div class="display-font text-xl mb-1">收支總覽</div>
-        <div class="text-xs text-stone-500 mb-5">所有時間累計</div>
+        <div class="flex items-center justify-between mb-1">
+          <div class="display-font text-xl">收支</div>
+          <span class="pill pill-stone">${label}</span>
+        </div>
+        <div class="text-xs text-stone-500 mb-5">期間內購課的收支（依購課日期計算）</div>
         <div class="grid grid-cols-2 gap-4">
           <div>
-            <div class="big-number text-emerald-700" style="font-size:28px;">$${totalRevenue.toLocaleString()}</div>
-            <div class="label-font text-stone-500" style="font-size:10px; margin-top:4px;">已收金額</div>
+            <div class="big-number text-emerald-700" style="font-size:28px;">$${revenueInRange.toLocaleString()}</div>
+            <div class="label-font text-stone-500" style="font-size:10px; margin-top:4px;">期間已收</div>
           </div>
           <div>
-            <div class="big-number ${totalUnpaidAll > 0 ? 'text-amber-600' : 'text-stone-300'}" style="font-size:28px;">$${totalUnpaidAll.toLocaleString()}</div>
-            <div class="label-font text-stone-500" style="font-size:10px; margin-top:4px;">未繳金額</div>
+            <div class="big-number ${unpaidInRange > 0 ? 'text-amber-600' : 'text-stone-300'}" style="font-size:28px;">$${unpaidInRange.toLocaleString()}</div>
+            <div class="label-font text-stone-500" style="font-size:10px; margin-top:4px;">期間未繳</div>
           </div>
         </div>
+        ${totalUnpaidAll !== unpaidInRange ? `
+          <div class="mt-4 pt-4 text-xs text-stone-500" style="border-top:1px solid #f5f5f4;">
+            全期未繳合計：<span class="font-semibold text-amber-700">$${totalUnpaidAll.toLocaleString()}</span>
+          </div>
+        ` : ''}
       </div>
 
       <div class="card rounded-2xl p-6">
-        <div class="display-font text-xl mb-1">近 7 日簽到量</div>
-        <div class="text-xs text-stone-500 mb-6">個人 + 團體 + 單次</div>
+        <div class="flex items-center justify-between mb-1">
+          <div class="display-font text-xl">簽到趨勢</div>
+          <span class="pill pill-stone">${label}</span>
+        </div>
+        <div class="text-xs text-stone-500 mb-6">個人 + 團體 + 單次${rangeDays > 14 ? '（依週分組）' : ''}</div>
+        ${chartDays.length === 0 ? '<div class="text-center text-sm text-stone-400 p-6">期間內無資料</div>' : `
         <div class="chart">
-          ${days.map(day => `
+          ${chartDays.map(day => `
             <div class="bar-col">
               <div class="bar-num">${day.total > 0 ? day.total : ''}</div>
               <div class="bar-stack">
@@ -1249,17 +1382,45 @@ function statsTabTpl() {
           <div class="flex items-center gap-2"><span style="width:12px; height:12px; background:#1d4ed8; border-radius:2px;"></span>團體</div>
           <div class="flex items-center gap-2"><span style="width:12px; height:12px; background:#d6d3d1; border-radius:2px;"></span>單次</div>
         </div>
+        `}
       </div>
 
       <div class="card rounded-2xl p-6">
-        <div class="display-font text-xl mb-1">課程上課明細</div>
-        <div class="text-xs text-stone-500 mb-5">所有時間累計</div>
+        <div class="flex items-center justify-between mb-1">
+          <div class="display-font text-xl">課程上課明細</div>
+          <span class="pill pill-stone">${label}</span>
+        </div>
+        <div class="text-xs text-stone-500 mb-5">期間內各類別簽到次數</div>
         <div class="grid grid-cols-3 gap-4">
-          <div><div class="big-number text-amber-700" style="font-size:24px;">${totalPersonalUsed}</div><div class="label-font text-stone-500" style="font-size:10px; margin-top:4px;">個人課</div></div>
-          <div><div class="big-number text-blue-700" style="font-size:24px;">${totalGroupUsed}</div><div class="label-font text-stone-500" style="font-size:10px; margin-top:4px;">團體課</div></div>
-          <div><div class="big-number" style="font-size:24px;">${totalDropins}</div><div class="label-font text-stone-500" style="font-size:10px; margin-top:4px;">單次簽到</div></div>
+          <div><div class="big-number text-amber-700" style="font-size:24px;">${personalUsedInRange}</div><div class="label-font text-stone-500" style="font-size:10px; margin-top:4px;">個人課</div></div>
+          <div><div class="big-number text-blue-700" style="font-size:24px;">${groupUsedInRange}</div><div class="label-font text-stone-500" style="font-size:10px; margin-top:4px;">團體課</div></div>
+          <div><div class="big-number" style="font-size:24px;">${dropinsInRange}</div><div class="label-font text-stone-500" style="font-size:10px; margin-top:4px;">單次簽到</div></div>
         </div>
       </div>
+
+      ${dropinTallyList.length > 0 ? `
+      <div class="card rounded-2xl p-6">
+        <div class="flex items-center justify-between mb-1">
+          <div class="display-font text-xl">單次簽到排行</div>
+          <span class="pill pill-stone">${label}</span>
+        </div>
+        <div class="text-xs text-stone-500 mb-5">期間內出席最多的單次客</div>
+        <div class="flex flex-col gap-2">
+          ${dropinTallyList.map((t, i) => `
+            <div class="flex items-center justify-between p-3 rounded-lg" style="background:#fafaf9;">
+              <div class="flex items-center gap-3">
+                <span class="label-font text-stone-400" style="font-size:11px; width:18px;">#${i+1}</span>
+                <span class="font-semibold">${escapeHtml(t.name)}</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="big-number tabular-nums" style="font-size:18px;">×${t.count}</span>
+                <span class="text-xs text-stone-500">次</span>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+      ` : ''}
     </div>
   `;
 }
@@ -1576,6 +1737,17 @@ function attachEvents() {
   const ifEl = $('#import-file');
   if (ifEl) ifEl.onchange = handleImport;
 
+  const sFrom = $('#stats-from');
+  if (sFrom) sFrom.onchange = (e) => {
+    state.statsFrom = e.target.value;
+    render();
+  };
+  const sTo = $('#stats-to');
+  if (sTo) sTo.onchange = (e) => {
+    state.statsTo = e.target.value;
+    render();
+  };
+
   document.body.onclick = async (e) => {
     // Handle modal background click: close only when clicking the overlay itself
     const overlay = e.target.closest('[data-modal-bg]');
@@ -1786,6 +1958,19 @@ async function handleAction(action, btn) {
       render();
       break;
     case 'confirm-reset': await doResetAll(); break;
+
+    case 'set-stats-range':
+      state.statsRange = dataset.val;
+      if (dataset.val === 'custom' && !state.statsFrom) {
+        // Default to last 7 days
+        const today = new Date();
+        const weekAgo = new Date();
+        weekAgo.setDate(today.getDate() - 6);
+        state.statsTo = dayKey(today.getTime());
+        state.statsFrom = dayKey(weekAgo.getTime());
+      }
+      render();
+      break;
   }
 }
 
